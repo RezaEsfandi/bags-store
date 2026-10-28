@@ -3,8 +3,14 @@ import { test, expect, type Page } from '@playwright/test'
 const base = process.env.LILA_URL || 'http://localhost:3200'
 
 async function showRemainingCatalogProducts(page: Page) {
+  const cards = page.locator('.catalog-product-grid').getByTestId('product-card')
+  await expect(cards.first()).toBeVisible()
   const more = page.getByRole('button', { name: 'نمایش کیف‌های بیشتر', exact: true })
-  while (await more.isVisible()) await more.click()
+  while (await more.isVisible()) {
+    const previousCount = await cards.count()
+    await more.click()
+    await expect(cards).not.toHaveCount(previousCount)
+  }
 }
 test('LILA homepage renders the editorial sections and search works', async ({
   page,
