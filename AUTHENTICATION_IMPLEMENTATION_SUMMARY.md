@@ -1,5 +1,8 @@
 # ✅ Authentication System - Implementation Complete
 
+> **Current LILA authentication (2026-10-28)**
+> Customer login uses OTP. Console codes appear only in explicitly configured development; real SMS needs a provider account. Refresh is single-flight; cross-tab account changes cancel private requests and discard stale responses. Guest migration ownership survives failed requests/reloads. Admin login uses passwords and explicit orders/inventory/content roles; staff management is owner-only. `is_staff` alone grants no commerce API access. Current details: [API_STRUCTURE.md](backend/API_STRUCTURE.md).
+>
 > **Historical architecture note**  
 > This document was written for the original prototype and may describe files, versions, or flows that are no longer executable. For the current implementation use [README.md](README.md), [DEPLOYMENT.md](DEPLOYMENT.md), the domain app source files, and the automated tests/CI as the source of truth.
 >

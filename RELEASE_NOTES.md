@@ -1,4 +1,20 @@
-# Stabilization Release Notes
+# LILA Release Notes
+
+Current branch: `feat/lila-storefront`; prelaunch work dated 2026-10-28–29.
+
+- Persian RTL storefront connected to live catalog, variant prices/stock, OTP, account cart/wishlist, addresses, server checkout and retry-safe payment.
+- Full-order return request, review, confirmed receipt, optional sellable restock and manual refund evidence. Damaged returns can be refunded without increasing stock. Internal refund notes stay private; no automatic money transfer.
+- Explicit orders/inventory/content staff roles, server permissions, guarded admin routes and owner-only staff management.
+- Product/Offer and breadcrumb JSON-LD with safe serialization, actual variant prices in IRR, canonical redirects and sitemap.
+- Accessibility checks, labelled search/keyboard focus, improved text contrast, batches of twelve catalog cards and repeatable mobile lab measurements.
+- CI separates production browser contracts from seeded development commerce tests and runs all frontend Node tests.
+- Secure Docker context, read-only merchant audit, Persian content worksheet and CSV preparation template.
+
+Current validation evidence and limits: [prelaunch verification](docs/PRELAUNCH-VERIFICATION.md). Real SMS/payment accounts, hosting/domain and verified merchant content are still external activation requirements.
+
+## Historical foundation release
+
+The following records an earlier foundation release; its branch names and test counts are not the current LILA release.
 
 Target branch: `main`  
 Source branch: `fix/p0-stabilize`

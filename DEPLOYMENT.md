@@ -2,6 +2,12 @@
 
 The production stack is prepared for a fresh PostgreSQL database, persistent uploaded images, staff login and an optional automatic HTTPS edge. The remaining external inputs are a server with Docker Compose v2, DNS names, an administrator identity, SMS credentials and a ZarinPal merchant ID. Python 3.10+ runs the operations CLI on Windows or Linux. Run commands from the repository root; on systems where Python is named `python3`, substitute it below.
 
+## Build resources and verification
+
+Build/deploy and fresh `verify-stack` builds require at least 10 GiB free on the workspace filesystem; the CLI checks this before invoking Docker. Docker's own data disk also needs room for images and build layers. Storefront Docker builds use two page workers and a 1536 MiB JavaScript heap.
+
+When the selected project's images already exist, `python scripts/production.py --env-file .local/verification.env --project site-verify-local verify-stack --skip-build` runs health and content checks with `--no-build`. This verifies those existing images, so record their source revision; it does not rebuild the current checkout. A fresh build and the full disposable stack, HTTPS and database/media recovery checks can run in GitHub Actions without space on the local C drive. See [prelaunch evidence](docs/PRELAUNCH-VERIFICATION.md).
+
 ## Prepare the private configuration
 
 ```sh
@@ -70,6 +76,12 @@ python scripts/production.py --env-file .local/verification.env --project site-v
 ```
 
 `verify-stack` builds and starts only that disposable project, creates a temporary owner/catalog/publication fixture there, verifies staff authentication, actual upload/media/static serving, published server HTML, product metadata, sitemap, repeated migrations and unavailable providers. It also verifies concurrent OTP consumption on PostgreSQL and a rate limit shared between independent processes. The publication fixture is cleared after successful verification so browser contracts start from default content. It refuses ordinary production project names and nonempty provider keys. On failure it preserves containers and volumes for diagnosis; optional `verify-stack --cleanup` removes only this selected disposable project after success. Never use these fixture project names for real business data. CI also runs gateway security, real Caddy TLS with a private trusted test CA, database/media backup-and-restore, and the existing browser suite; the development-only demo integration tests retain their explicit opt-in guard.
+
+## Staff access and returns
+
+The bootstrapped owner retains full access. Give other staff explicit `orders`, `inventory` and/or `content` roles through the owner's staff page. Existing accounts with only `is_staff` have no commerce administration access. Staff cannot assign their own roles or edit superusers.
+
+The returns panel handles full paid orders: review, confirm physical receipt, then record evidence of an externally completed full refund. Receipt defaults to no stock increase; select sellable restocking only after inspecting the goods. Repeated receipt/refund calls are idempotent and conflicting evidence is rejected. This bookkeeping does not transfer money; partial returns and automatic provider refunds are outside this version.
 
 ## Back up and restore
 

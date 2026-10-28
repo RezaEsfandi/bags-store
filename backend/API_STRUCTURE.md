@@ -1,5 +1,54 @@
 # API Architecture & Endpoints Documentation
 
+## Current LILA contract (2026-10-29)
+
+Local launcher API: `http://127.0.0.1:8200/api/v1/`. Examples below this section include older foundation routes; executable serializers, routes and tests take precedence.
+
+JWT requests use `Authorization: Bearer <access>`. OTP: `POST auth/send-otp/`, `POST auth/verify-otp/`. Console codes are development-only. `GET auth/store-config/` exposes safe provider readiness, never keys.
+
+### Shopping and payment
+
+- `GET products/`, `GET products/{slug}/`, `GET categories/`: public catalog with active public variants.
+- `POST cart/merge/`: `{items:[{variant_id,quantity}]}`; authenticated MAX-quantity guest migration.
+- `POST orders/create_order/`: server prices/shipping/coupon validation. Optional `Idempotency-Key` (bounded ASCII, up to 128 characters) returns the same owned order on retry.
+- `POST payments/initiate/`, `POST payments/verify/`: server-owned state. Provider timeouts retain pending state. Catalog prices are toman; gateway amounts are rial.
+- Demo endpoints require DEBUG and demo provider; production without real keys fails closed.
+
+### Full-order returns
+
+| Endpoint | Access | Body / result |
+| --- | --- | --- |
+| `GET orders/{id}/return-request/` | Order owner | Public record, or null |
+| `POST orders/{id}/return-request/` | Order owner | `{reason}`; one request per fully paid order, retry returns existing |
+| `GET admin/returns/?order={id}` | Orders staff / owner | Paginated requests |
+| `GET admin/returns/{id}/` | Orders staff / owner | Audited details |
+| `POST admin/returns/{id}/review/` | Orders staff / owner | `{decision:"approved"|"rejected",note}` |
+| `POST admin/returns/{id}/receive/` | Orders staff / owner | `{confirmed:true,restock:false}`; receipt only by default. Explicit `restock:true` restores sellable stock once |
+| `POST admin/returns/{id}/record-refund/` | Orders staff / owner | `{amount,reference,note}`; full order total only |
+
+Workflow: requested → approved → received → refunded, or requested → rejected. Fulfillment is blocked after approval. Successful payment is rechecked under consistent locks. Damaged goods can be received and refunded without increasing sellable inventory. Duplicate receipt/refund calls have no repeated effect; conflicting restock decisions or refund evidence are rejected. Recording a refund documents an externally completed transfer; it never sends money. Customer responses exclude staff/payment IDs and internal refund notes. Partial returns and automatic bank refunds are outside this version.
+
+### Staff administration
+
+- `POST auth/admin/login/`: tokens and identity with `roles` and `is_superuser`.
+- `GET auth/admin/me/`: current staff identity.
+- `GET/POST auth/admin/staff/`, `GET/PATCH auth/admin/staff/{id}/`: owner only. Fields: mobile, full_name, email, is_active, roles, write-only password. New staff need a validated initial password. Superusers cannot be edited here; privilege flags cannot be assigned.
+
+| Role | Allowed administration |
+| --- | --- |
+| Owner (`is_superuser`) | All sections, staff, settings, logs, dashboard and reports |
+| `orders` | Orders, returns, customers, coupons and shipping methods |
+| `inventory` | Products, variants, categories, brands, colors/sizes and product media |
+| `content` | Site content/assets, reviews, messages and newsletter subscribers |
+
+Roles are Django groups and may be combined. `is_staff` alone grants no commerce administration access. Every server request enforces permissions; menu visibility is supplementary.
+
+### Merchant audit
+
+`python manage.py audit_launch --json` reports issue codes and product identifiers without changing data. `--strict` exits nonzero with blockers. It never prints provider keys, contact values, customer details or passwords. See [merchant worksheet](../docs/MERCHANT-CONTENT-WORKSHEET.md).
+
+---
+
 ## Base URL
 ```
 Development: http://localhost:8000/api/v1/

@@ -45,13 +45,15 @@ cd ..
 python -m unittest discover -s scripts -v
 cd frontend
 npm run lint
-npm run test:server
+node --test tests/*.test.mjs
 npm run build
 cd ../admin-dashboard
 npm run build
 ```
 
-CI repeats commerce tests on PostgreSQL and checks isolated production deployment, TLS, media and recovery. For browser tests, set `E2E_STOREFRONT_URL`, `E2E_ADMIN_URL`, `E2E_API_URL`, and `E2E_PUBLIC_STOREFRONT_URL` to this project's URLs. The three original clothing-demo integration tests require the kids preset and explicit `E2E_DEMO_INTEGRATION=1`; ordinary browser contracts include generic products.
+CI repeats commerce tests on PostgreSQL and checks isolated production deployment, TLS, media and recovery. For production browser tests, set `E2E_STOREFRONT_URL`, `E2E_ADMIN_URL`, `E2E_API_URL`, and `E2E_PUBLIC_STOREFRONT_URL` to this project's URLs. LILA console/demo commerce coverage runs separately with `E2E_SUITE=lila`, `LILA_COMMERCE_E2E=1`, `LILA_URL`, `E2E_ADMIN_URL` and `E2E_API_URL`; see [LILA implementation](docs/LILA-IMPLEMENTATION.md). Historical clothing-theme snapshots are preserved in `e2e/legacy/` with a replacement-coverage map.
+
+See [prelaunch evidence and remaining activation steps](docs/PRELAUNCH-VERIFICATION.md) and the [merchant content worksheet](docs/MERCHANT-CONTENT-WORKSHEET.md). `python manage.py audit_launch --json --strict` from `backend` checks merchant content without changing it.
 
 Use [DEPLOYMENT.md](DEPLOYMENT.md) for private production configuration, purchased providers, TLS, backups and deliberate restore. Production starts without demo inventory and never enables fake successful payments. Local ports do not configure production URLs.
 
