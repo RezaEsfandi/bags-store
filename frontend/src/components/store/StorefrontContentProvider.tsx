@@ -15,6 +15,7 @@ export function StorefrontContentProvider({ children, initialContent }: { childr
     initialDataUpdatedAt: 0,
     staleTime: 0,
     retry: false,
+    enabled: true,
     refetchOnWindowFocus: true,
   })
   return <ContentContext.Provider value={data}>{children}</ContentContext.Provider>

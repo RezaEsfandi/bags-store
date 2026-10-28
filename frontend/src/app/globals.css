@@ -3,18 +3,30 @@
 @tailwind utilities;
 
 :root {
-  --store-primary: #9a623e;
-  --store-primary-hover: #a96c45;
-  --store-primary-dark: #7a4b30;
-  --store-bg: #fffdf9;
-  --store-surface: #fbf7f1;
-  --store-surface-strong: #f7f0e8;
+  --store-primary: #674A78;
+  --store-primary-hover: #543B64;
+  --store-primary-dark: #543B64;
+  --store-bg: #FFFCFA;
+  --store-surface: #F1E9FA;
+  --store-surface-strong: #F8DDE7;
   --store-peach: #e8a184;
   --store-sage: #8d9c7a;
-  --store-border: #e9ded2;
-  --store-text: #513627;
-  --store-text-soft: #624332;
-  --store-muted: #8a7668;
+  --store-border: #EAE4EC;
+  --store-text: #302A35;
+  --store-text-soft: #543B64;
+  --store-muted: #77717B;
+  --background: #FFFCFA;
+  --foreground: #302A35;
+  --card: #FFFFFF;
+  --primary: #674A78;
+  --primary-foreground: #FFFFFF;
+  --muted: #F1E9FA;
+  --muted-foreground: #77717B;
+  --accent: #F8DDE7;
+  --pastel-purple: #E9D5F0;
+  --border: #EAE4EC;
+  --ring: #674A78;
+  --radius: 12px;
 }
 
 * {
@@ -27,6 +39,7 @@ html {
 }
 
 body {
+  font-family: var(--font-vazirmatn), Tahoma, Arial, sans-serif;
   margin: 0;
   color: var(--store-text);
   background: var(--store-bg);
@@ -50,7 +63,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 3px solid rgba(154, 98, 62, 0.28);
+  outline: 3px solid #9878ad;
   outline-offset: 3px;
 }
 

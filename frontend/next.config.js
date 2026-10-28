@@ -27,9 +27,7 @@ const nextConfig = {
     remotePatterns,
     // Local Django media is loaded directly in the browser. The optimizer's
     // protection against fetching private network addresses remains enabled.
-    unoptimized: ['localhost', '127.0.0.1', '[::1]'].includes(
-      new URL(process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000/api/v1').hostname,
-    ),
+    unoptimized: false,
   },
   env: {
     API_URL: process.env.NEXT_PUBLIC_API_URL,

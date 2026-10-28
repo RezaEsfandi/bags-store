@@ -1,280 +1,167 @@
 {
   "version": 1,
   "brand": {
-    "name": "فروشگاه کیف نمونه",
-    "tagline": "کیفی برای هر روز شما",
-    "description": "نمونه فروشگاه کیف زنانه؛ نام، محتوا و محصولات از پنل مدیریت قابل تغییرند.",
-    "logo": "/images/store-mark.svg",
-    "logo_alt": "نشان فروشگاه"
+    "name": "لیلا",
+    "tagline": "بیشتر از یک کیف، یک حال خوب",
+    "description": "کیف‌هایی برای خودِ خودت؛ انتخاب‌های کوچیک برای حال‌وهوای قشنگ هر روز.",
+    "logo": "",
+    "logo_alt": "LILA"
   },
-  "contact": {
-    "phone": "",
-    "mobile": "",
-    "email": "",
-    "address": "",
-    "hours": "در روزهای کاری، پیام‌ها به ترتیب دریافت بررسی می‌شوند.",
-    "instagram": "",
-    "telegram": "",
-    "whatsapp": ""
-  },
-  "announcement": {
-    "enabled": true,
-    "text": "به فروشگاه کیف خوش آمدید",
-    "href": ""
-  },
+  "contact": {"phone": "", "mobile": "", "email": "", "address": "", "hours": "", "instagram": "", "telegram": "", "whatsapp": ""},
+  "announcement": {"enabled": true, "text": "یه کیف جدید، یه حال خوب جدید ✨", "href": "/shop?collection=new"},
   "navigation_auto_categories": true,
   "service_navigation": [
-    {
-      "label": "پیگیری سفارش",
-      "href": "/orders",
-      "enabled": true
-    },
-    {
-      "label": "راهنمای خرید",
-      "href": "/faq",
-      "enabled": true
-    },
-    {
-      "label": "درباره ما",
-      "href": "/about",
-      "enabled": true
-    }
+    {"label": "پیگیری سفارش", "href": "/orders", "enabled": true},
+    {"label": "راهنمای خرید", "href": "/about#shopping-guide", "enabled": true},
+    {"label": "داستان ما", "href": "/about", "enabled": true}
   ],
   "navigation": [
-    {
-      "label": "همه محصولات",
-      "href": "/products",
-      "accent": false,
-      "enabled": true
-    },
-    {
-      "label": "جدیدترین‌ها",
-      "href": "/products?sort=newest",
-      "accent": false,
-      "enabled": true
-    }
+    {"label": "همه کیف‌ها", "href": "/shop", "accent": false, "enabled": true},
+    {"label": "تازه‌رسیده‌ها", "href": "/shop?collection=new", "accent": false, "enabled": true},
+    {"label": "قیمت‌های شیرین", "href": "/shop?collection=sale", "accent": true, "enabled": true}
   ],
   "footer": {
-    "customer_title": "خدمات مشتریان",
-    "about_title": "درباره ما",
-    "story_label": "داستان فروشگاه",
-    "credit_text": "",
-    "copyright": "تمامی حقوق محفوظ است.",
-    "description": "محصولات و اطلاعات نمونه‌اند و از پنل مدیریت قابل تغییر هستند.",
-    "newsletter_title": "عضویت در خبرنامه",
-    "newsletter_text": "از تازه‌ترین محصولات و اخبار فروشگاه باخبر شوید.",
+    "customer_title": "کنارت هستیم",
+    "about_title": "دنیای لیلا",
+    "story_label": "داستان ما",
+    "credit_text": "با عشق، برای خوش‌سلیقه‌ها",
+    "copyright": "تمامی حقوق برای لیلا محفوظ است.",
+    "description": "کیف‌هایی برای خودِ خودت؛ انتخاب‌های کوچیک برای حال‌وهوای قشنگ هر روز.",
+    "newsletter_title": "یه خبر خوب توی راهه",
+    "newsletter_text": "از کالکشن‌ها و رنگ‌های تازه زودتر باخبر شو.",
     "customer_links": [
-      {
-        "label": "سوالات متداول",
-        "href": "/faq"
-      },
-      {
-        "label": "راهنمای خرید",
-        "href": "/faq"
-      },
-      {
-        "label": "پیگیری سفارش",
-        "href": "/orders"
-      },
-      {
-        "label": "شرایط ارسال",
-        "href": "/shipping"
-      },
-      {
-        "label": "بازگشت و تعویض",
-        "href": "/returns"
-      }
+      {"label": "راهنمای خرید", "href": "/about#shopping-guide"},
+      {"label": "ارسال و بازگشت", "href": "/about#delivery"},
+      {"label": "پیگیری سفارش", "href": "/orders"},
+      {"label": "لیست دلخواهت", "href": "/wishlist"},
+      {"label": "سبد خریدت", "href": "/cart"}
     ],
     "about_links": [
-      {
-        "label": "داستان ما",
-        "href": "/about"
-      },
-      {
-        "label": "تماس با ما",
-        "href": "/contact"
-      },
-      {
-        "label": "حریم خصوصی",
-        "href": "/privacy"
-      },
-      {
-        "label": "نظرات مشتریان",
-        "href": "/reviews"
-      }
+      {"label": "همه کیف‌ها", "href": "/shop"},
+      {"label": "تازه‌رسیده‌ها", "href": "/shop?collection=new"},
+      {"label": "قیمت‌های شیرین", "href": "/shop?collection=sale"},
+      {"label": "داستان ما", "href": "/about"},
+      {"label": "تماس با ما", "href": "/contact"},
+      {"label": "حریم خصوصی", "href": "/privacy"}
     ]
   },
   "home": {
-    "categories_title": "دسته‌بندی محصولات",
-    "categories_subtitle": "محصول مورد نیازتان را پیدا کنید",
-    "benefits_title": "خرید از فروشگاه",
-    "benefits_subtitle": "اطلاعات روشن برای انتخاب بهتر",
+    "categories_title": "خرید بر اساس دسته‌بندی",
+    "categories_subtitle": "همراه روزهای خودت رو پیدا کن",
+    "benefits_title": "برای یک انتخاب آگاهانه",
+    "benefits_subtitle": "راهنمای خرید، ارسال و پیگیری سفارش",
     "hero": {
       "enabled": true,
-      "eyebrow": "کیف زنانه",
-      "title": "همراه روزهای شما",
-      "description": "کیف‌های روزمره، دوشی و مجلسی را بررسی کنید. محصولات و تصاویر فعلی نمایشی‌اند.",
-      "image": "/placeholder-product.svg",
-      "primary_label": "مشاهده محصولات",
-      "primary_href": "/products",
-      "secondary_label": "جدیدترین محصولات",
-      "secondary_href": "/products?sort=newest"
+      "eyebrow": "یک همراه تازه، برای خودِ خودت",
+      "title": "کیف‌هایی برای\nهر حال‌وهوات",
+      "description": "کیف‌های ترند و خاص برای روزهای معمولی تا لحظه‌های ویژه، با طراحی‌های جذاب و رنگ‌های دوست‌داشتنی.",
+      "image": "/images/lila/hero.webp",
+      "primary_label": "دیدن کالکشن",
+      "primary_href": "/shop",
+      "secondary_label": "جدیدترین مدل‌ها",
+      "secondary_href": "/shop?collection=new"
     },
     "categories": [
-      {
-        "title": "کیف دوشی",
-        "subtitle": "مشاهده محصولات",
-        "image": "/placeholder-product.svg",
-        "href": "/products?categories=shoulder",
-        "enabled": true
-      },
-      {
-        "title": "کیف دستی",
-        "subtitle": "مشاهده محصولات",
-        "image": "/placeholder-product.svg",
-        "href": "/products?categories=handbag",
-        "enabled": true
-      },
-      {
-        "title": "کیف مجلسی",
-        "subtitle": "مشاهده محصولات",
-        "image": "/placeholder-product.svg",
-        "href": "/products?categories=evening",
-        "enabled": true
-      }
+      {"title": "کیف دوشی", "subtitle": "همراه روزهای تو", "image": "/images/lila/lilac.webp", "href": "/category/shoulder", "enabled": true},
+      {"title": "کیف دستی", "subtitle": "جزئیات خوش‌استایل", "image": "/images/lila/ivory.webp", "href": "/category/handbag", "enabled": true},
+      {"title": "مینی‌بگ", "subtitle": "کوچیک و دوست‌داشتنی", "image": "/images/lila/heart.webp", "href": "/category/mini", "enabled": true},
+      {"title": "کیف مجلسی", "subtitle": "برای لحظه‌های ویژه", "image": "/images/lila/pearl.webp", "href": "/category/evening", "enabled": true},
+      {"title": "کیف روزمره", "subtitle": "برای هر روز تو", "image": "/images/lila/sand.webp", "href": "/category/everyday", "enabled": true},
+      {"title": "کوله‌پشتی", "subtitle": "همراه رفتن", "image": "/images/lila/backpack.webp", "href": "/category/backpack", "enabled": true}
     ],
-    "best_sellers": {
-      "enabled": true,
-      "title": "پرفروش‌ترین‌ها",
-      "subtitle": "محصولات منتخب خریداران",
-      "link_label": "مشاهده همه ←",
-      "href": "/products?sort=popular"
-    },
+    "best_sellers": {"enabled": true, "title": "ترندهای این روزا", "subtitle": "مدل‌های منتخب برای استایل‌های خاص", "link_label": "دیدن همه", "href": "/shop?collection=trending"},
     "seasonal": {
       "enabled": true,
-      "eyebrow": "انتخاب‌های تازه",
-      "title": "کالکشن جدید",
-      "description": "تازه‌ترین محصولات فروشگاه را ببینید.",
-      "image": "/placeholder-product.svg",
-      "cta_label": "دیدن کالکشن",
-      "cta_href": "/products?sort=newest"
+      "eyebrow": "رنگ، به وقتِ حال خوب",
+      "title": "یه کوچولو رنگ،\nکلی استایل!",
+      "description": "با کیف‌های رنگی، به روزهای معمولی‌ات حال خوب بده.",
+      "image": "/images/lila/look-pink.webp",
+      "cta_label": "دیدن کالکشن رنگی",
+      "cta_href": "/shop?color=pink"
     },
     "story": {
       "enabled": true,
-      "eyebrow": "درباره فروشگاه",
-      "title": "داستان ما",
-      "description": "اطلاعات واقعی کسب‌وکار را از پنل مدیریت وارد کنید.",
-      "image": "/placeholder-product.svg",
-      "cta_label": "بیشتر درباره ما",
-      "cta_href": "/about"
+      "eyebrow": "یکم الهام، کلی حس خوب",
+      "title": "استایلت رو بساز",
+      "description": "ترکیب کن، بدرخش، استایل خودت رو بساز.\nیه کیف برای هر نسخه از تو.",
+      "image": "/images/lila/look-everyday.webp",
+      "cta_label": "الهام بگیر",
+      "cta_href": "/shop"
     },
-    "testimonials": {
-      "enabled": true,
-      "title": "دیدگاه خریداران",
-      "subtitle": "تجربه‌های ثبت‌شده مشتریان"
-    }
+    "testimonials": {"enabled": false, "title": "دیدگاه خریداران", "subtitle": "تجربه‌های ثبت‌شده مشتریان"}
   },
   "benefits": [
-    {
-      "title": "اطلاعات شفاف",
-      "description": "مشخصات و قیمت هر محصول",
-      "icon": "shield",
-      "enabled": true
-    },
-    {
-      "title": "پیگیری سفارش",
-      "description": "مشاهده وضعیت سفارش در حساب کاربری",
-      "icon": "package",
-      "enabled": true
-    }
+    {"title": "راهنمای ارسال", "description": "روش و هزینه ارسال را هنگام ثبت سفارش ببین", "icon": "truck", "enabled": true},
+    {"title": "شرایط بازگشت", "description": "شرایط منتشرشده فروشگاه را پیش از خرید بخوان", "icon": "refresh", "enabled": true},
+    {"title": "پیگیری سفارش", "description": "وضعیت سفارش را در حساب کاربری دنبال کن", "icon": "package", "enabled": true}
   ],
   "pages": {
     "about": {
       "enabled": true,
-      "title": "درباره فروشگاه",
-      "eyebrow": "راهنمای فروشگاه",
-      "description": "با کسب‌وکار ما آشنا شوید.",
-      "image": "",
+      "title": "بیشتر از یک کیف،\nیک تکه از استایل تو.",
+      "eyebrow": "قصهٔ یه حال خوب",
+      "description": "لیلا برای انتخاب‌های کوچیکی‌ست که روزت رو قشنگ‌تر می‌کنن؛ کیف‌هایی خوش‌رنگ، کاربردی و دوست‌داشتنی، برای هر نسخه از خودت.",
+      "image": "/images/lila/hero.webp",
       "sections": [
-        {
-          "title": "اطلاعات فروشگاه",
-          "body": "این متن نمونه است. پیش از شروع فروش، اطلاعات و شرایط واقعی کسب‌وکار را از پنل مدیریت منتشر کنید."
-        }
+        {"title": "راهنمای خرید", "body": "مدل دلخواهت رو پیدا کن، رنگ و تعداد رو انتخاب کن و به سبد اضافه کن. با ورود به حساب کاربری، سبد خرید و علاقه‌مندی‌هایت در حساب تو ذخیره می‌شوند. نشانی و روش ارسال را در مرحله ثبت سفارش انتخاب کن؛ مبلغ نهایی و وضعیت سفارش در حساب کاربری قابل مشاهده است."}
       ],
-      "cta_label": "مشاهده محصولات",
-      "cta_href": "/products"
+      "cta_label": "دیدن کالکشن",
+      "cta_href": "/shop"
     },
     "privacy": {
       "enabled": true,
       "title": "حریم خصوصی",
-      "eyebrow": "راهنمای فروشگاه",
-      "description": "اطلاعات این صفحه از پنل مدیریت قابل تغییر است.",
+      "eyebrow": "اطلاعات حساب تو",
+      "description": "اطلاعات مورد استفاده برای حساب کاربری و سفارش‌ها.",
       "image": "",
       "sections": [
-        {
-          "title": "اطلاعات فروشگاه",
-          "body": "این متن نمونه است. پیش از شروع فروش، اطلاعات و شرایط واقعی کسب‌وکار را از پنل مدیریت منتشر کنید."
-        }
+        {"title": "حساب و سفارش", "body": "شماره همراه برای ورود به حساب استفاده می‌شود. نشانی تحویل، اقلام سفارش و وضعیت پرداخت برای ثبت و پیگیری سفارش در فروشگاه نگهداری می‌شوند."},
+        {"title": "خبرنامه", "body": "عضویت در خبرنامه اختیاری است. ایمیل واردشده برای ثبت درخواست عضویت استفاده می‌شود."}
       ],
-      "cta_label": "تماس با پشتیبانی",
+      "cta_label": "تماس با فروشگاه",
       "cta_href": "/contact"
     },
     "returns": {
       "enabled": true,
       "title": "بازگشت و تعویض کالا",
-      "eyebrow": "راهنمای فروشگاه",
-      "description": "اطلاعات این صفحه از پنل مدیریت قابل تغییر است.",
+      "eyebrow": "قبل از انتخابت",
+      "description": "شرایط بازگشت و تعویض کالا هنوز از سوی فروشگاه منتشر نشده است. پیش از خرید، شرایط مربوط به کالای انتخابی را از فروشگاه بپرسید.",
       "image": "",
-      "sections": [
-        {
-          "title": "اطلاعات فروشگاه",
-          "body": "این متن نمونه است. پیش از شروع فروش، اطلاعات و شرایط واقعی کسب‌وکار را از پنل مدیریت منتشر کنید."
-        }
-      ],
-      "cta_label": "تماس با پشتیبانی",
+      "sections": [],
+      "cta_label": "پرسش از فروشگاه",
       "cta_href": "/contact"
     },
     "shipping": {
       "enabled": true,
-      "title": "راهنمای ارسال",
-      "eyebrow": "راهنمای فروشگاه",
-      "description": "اطلاعات این صفحه از پنل مدیریت قابل تغییر است.",
+      "title": "ارسال سفارش",
+      "eyebrow": "شفاف و روشن",
+      "description": "روش‌های فعال ارسال، هزینه و زمان تخمینی تحویل در مرحله ثبت سفارش نمایش داده می‌شوند. محدوده ارسال و شرایط تکمیلی را پیش از خرید از فروشگاه بپرسید.",
       "image": "",
-      "sections": [
-        {
-          "title": "اطلاعات فروشگاه",
-          "body": "این متن نمونه است. پیش از شروع فروش، اطلاعات و شرایط واقعی کسب‌وکار را از پنل مدیریت منتشر کنید."
-        }
-      ],
+      "sections": [],
       "cta_label": "پیگیری سفارش‌ها",
       "cta_href": "/orders"
     },
     "contact": {
-      "title": "تماس با ما",
-      "eyebrow": "راهنمای فروشگاه",
-      "description": "پرسش یا پیشنهادتان را برای ما بفرستید.",
+      "title": "تماس با لیلا",
+      "eyebrow": "کنارت هستیم",
+      "description": "پرسش یا پیشنهادت را برای فروشگاه بفرست.",
       "image": "",
-      "form_title": "برای ما پیام بگذارید",
-      "form_description": "پیام شما در پنل مدیریت ثبت می‌شود."
+      "form_title": "برای ما پیام بگذار",
+      "form_description": "پیامت در پنل فروشگاه ثبت می‌شود. برای دریافت پاسخ، اطلاعات تماس خود را وارد کن."
     },
     "faq": {
-      "title": "سؤالات متداول",
-      "eyebrow": "راهنمای فروشگاه",
-      "description": "اطلاعات این صفحه از پنل مدیریت قابل تغییر است.",
+      "title": "سؤال‌های تو",
+      "eyebrow": "راهنمای خرید",
+      "description": "چند نکته برای انتخاب و پیگیری سفارش.",
       "items": [
-        {
-          "question": "چگونه سفارش ثبت کنم؟",
-          "answer": "محصول را به سبد اضافه کنید و مراحل ثبت سفارش را ادامه دهید."
-        }
+        {"question": "چطور سفارش ثبت کنم؟", "answer": "محصول و رنگ را انتخاب کن، وارد حساب کاربری شو و پس از انتخاب نشانی و روش ارسال، سفارش را ثبت کن."},
+        {"question": "از کجا سفارشم را دنبال کنم؟", "answer": "وضعیت سفارش و اطلاعات ارسال در بخش سفارش‌های حساب کاربری نمایش داده می‌شود."}
       ],
-      "cta_title": "پاسخ پرسش‌تان را پیدا نکردید؟",
-      "cta_description": "پیام بگذارید تا تیم پشتیبانی راهنمایی‌تان کند.",
-      "cta_label": "تماس با پشتیبانی",
+      "cta_title": "پاسخ پرسشت رو پیدا نکردی؟",
+      "cta_description": "برای فروشگاه پیام بگذار.",
+      "cta_label": "تماس با فروشگاه",
       "cta_href": "/contact"
     }
   },
-  "seo": {
-    "title": "فروشگاه کیف نمونه",
-    "description": "نمونه قابل توسعه فروشگاه کیف زنانه، با مدیریت محصول و سفارش."
-  }
+  "seo": {"title": "لیلا | کیف‌هایی برای هر حال‌وهوات", "description": "کیف‌های لیلا؛ مدل‌ها، رنگ‌ها و جزئیات را ببین و همراه روزهای خودت را انتخاب کن."}
 }

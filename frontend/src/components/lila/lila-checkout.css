@@ -1,0 +1,48 @@
+﻿.lila-checkout .checkout-form { display: flex; flex-direction: column; gap: 22px; }
+.lila-checkout .form-field select { width: 100%; min-height: 48px; border: 1px solid var(--line, #dfd8e8); border-radius: 12px; padding: 10px 14px; background: white; color: inherit; font: inherit; }
+.checkout-service-error, .checkout-address-card { padding: 18px; border: 1px solid #ddd2ea; border-radius: 16px; background: #faf7fc; line-height: 1.9; }
+.checkout-service-error { margin-bottom: 20px; }
+.checkout-service-error a, .checkout-address-card a, .checkout-text-link { color: #704c8d; text-decoration: underline; text-underline-offset: 4px; }
+.checkout-shipping { border: 0; padding: 0; display: grid; gap: 12px; }
+.checkout-shipping label { display: flex; align-items: start; gap: 12px; padding: 16px; border: 1px solid #e2d9e9; border-radius: 14px; cursor: pointer; }
+.checkout-shipping input { margin-top: 6px; accent-color: #80618f; }
+.checkout-shipping span, .checkout-shipping small { display: block; }
+.checkout-shipping small { color: #766b7f; margin-top: 5px; line-height: 1.8; }
+.checkout-order-totals { display: grid; gap: 14px; margin: 15px 0; }
+.checkout-order-totals > div { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.checkout-order-totals > div:last-child { border-top: 1px solid #e2d9e9; padding-top: 18px; font-weight: 800; }
+.lila-checkout .cart-summary > .form-field { margin-top: 24px; margin-bottom: 14px; }
+.lila-payment-state { margin-inline: auto; max-width: 680px; text-align: center; }
+.lila-payment-state .checkout-form { padding: 32px; display: grid; gap: 22px; }
+.lila-payment-state .payment-icon { margin: auto; color: #80618f; }
+.lila-payment-state .payment-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.lila-checkout .checkout-form { gap: 18px; min-width: 0; }
+.lila-checkout .checkout-form > h2 { margin: 4px 0 0; }
+.lila-checkout .demo-notice { padding-block: 14px; margin-bottom: 22px; }
+.checkout-main { display: grid; align-content: start; gap: 20px; min-width: 0; }
+.checkout-items { min-width: 0; padding: 22px; border: 1px solid #e2d9e9; border-radius: 18px; background: #fff; }
+.checkout-form .checkout-items { padding: 0; border: 0; border-radius: 0; }
+.checkout-items-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+.checkout-items-heading h2 { margin: 0; font-size: 18px; font-weight: 800; }
+.checkout-items-heading a { color: #704c8d; font-size: 12px; text-decoration: underline; text-underline-offset: 4px; }
+.checkout-items-list { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.checkout-item { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 16px; align-items: start; }
+.checkout-item + .checkout-item { padding-top: 16px; border-top: 1px solid #eee7f2; }
+.checkout-item-image { width: 80px; height: 96px; object-fit: cover; border-radius: 10px; background: #f7f3fa; }
+.checkout-item-info { min-width: 0; }
+.checkout-item-info h3 { margin: 0 0 4px; font-size: 14px; font-weight: 750; line-height: 1.8; overflow-wrap: anywhere; }
+.checkout-item-variant { margin: 0; color: #766b7f; font-size: 12px; line-height: 1.8; }
+.checkout-item-prices { display: grid; grid-template-columns: auto 1fr 1fr; gap: 12px; margin: 10px 0 0; }
+.checkout-item-prices dt { color: #766b7f; font-size: 11px; margin-bottom: 3px; }
+.checkout-item-prices dd { margin: 0; font-size: 12px; font-weight: 650; line-height: 1.8; }
+.checkout-item-prices > div:last-child dd { color: #704c8d; }
+@media (max-width: 560px) {
+  .checkout-items { padding: 16px; }
+  .checkout-item { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+  .checkout-item-image { width: 64px; height: 80px; }
+  .checkout-items-heading { gap: 8px; }
+  .checkout-items-heading h2 { font-size: 16px; }
+  .checkout-item-prices { grid-template-columns: auto 1fr; gap: 6px 12px; }
+  .checkout-item-prices > div:last-child { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; }
+  .checkout-item-prices > div:last-child dt { margin: 0; }
+}

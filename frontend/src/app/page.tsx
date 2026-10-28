@@ -1,5 +1,5 @@
-import HomeStorefront from '@/components/store/home/HomeStorefront'
+import { Home } from '@/components/lila/Home'
 
 export default function HomePage() {
-  return <HomeStorefront />
+  return <Home />
 }

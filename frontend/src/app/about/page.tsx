@@ -1,3 +1,1 @@
-import PublishedInformationPage from '@/components/store/PublishedInformationPage'
-
-export default function Page() { return <PublishedInformationPage page="about" /> }
+export { About as default } from '@/components/lila/About'

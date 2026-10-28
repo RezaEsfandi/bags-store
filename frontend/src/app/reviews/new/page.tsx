@@ -14,7 +14,7 @@ import { useAuthStore } from '@/store/authStore'
 function NewReviewContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const isAuthenticated = useAuthStore((state) => state.isAuthenticated)
+  const { isAuthenticated, user } = useAuthStore()
   const orderId = Number(searchParams.get('order') || 0)
   const [productId, setProductId] = useState<number | ''>('')
   const [rating, setRating] = useState(5)
@@ -23,7 +23,7 @@ function NewReviewContent() {
   const [title, setTitle] = useState('')
   const [comment, setComment] = useState('')
   const [images, setImages] = useState<File[]>([])
-  const { data: order, isLoading, isError, refetch } = useQuery({ queryKey: ['review-order', orderId], queryFn: async () => (await orderAPI.get(orderId)).data, enabled: isAuthenticated && orderId > 0 })
+  const { data: order, isLoading, isError, refetch } = useQuery({ queryKey: ['review-order', orderId, user?.id], queryFn: async () => (await orderAPI.get(orderId)).data, enabled: isAuthenticated && orderId > 0 })
   const products = useMemo(() => { const seen = new Set<number>(); return (order?.items || []).filter((item: any) => { if (seen.has(item.product_id)) return false; seen.add(item.product_id); return true }) }, [order])
   const create = useMutation({ mutationFn: async () => { const form = new FormData(); form.append('product', String(productId)); form.append('rating', String(rating)); form.append('quality_rating', String(qualityRating)); form.append('value_rating', String(valueRating)); form.append('title', title.trim()); form.append('comment', comment.trim()); images.forEach((image) => form.append('images', image)); return reviewAPI.create(form) }, onSuccess: () => { toast.success('نظر ثبت شد و پس از تأیید نمایش داده می‌شود'); router.push('/reviews') }, onError: (error: any) => toast.error(error.response?.data?.non_field_errors?.[0] || error.response?.data?.detail || 'ثبت نظر انجام نشد') })
   const submit = (event: React.FormEvent) => { event.preventDefault(); if (!productId || !title.trim() || !comment.trim()) { toast.error('محصول، عنوان و متن نظر را کامل کنید'); return } create.mutate() }
