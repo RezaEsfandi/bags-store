@@ -93,7 +93,7 @@ test('catalog controls update URL and can recover from empty results', async ({
   const catalog = await (await request.get((process.env.E2E_API_URL || 'http://127.0.0.1:8200/api/v1') + '/products/')).json()
   const count = catalog.count ?? catalog.length
   await page.goto(`${base}/shop`)
-  await expect(page.getByTestId('product-card')).toHaveCount(count)
+  await expect(page.getByTestId('product-card')).toHaveCount(Math.min(12, count))
   expect(await page.locator('.catalog-sidebar').evaluate(sidebar=>{
     const bounds=sidebar.getBoundingClientRect()
     return Array.from(sidebar.querySelectorAll('.filter-colors button')).every(button=>{const rect=button.getBoundingClientRect();return rect.left>=bounds.left-1&&rect.right<=bounds.right+1})
@@ -113,7 +113,7 @@ test('catalog controls update URL and can recover from empty results', async ({
   await page
     .getByRole('button', { name: 'پاک کردن فیلترها', exact: true })
     .click()
-  await expect(page.getByTestId('product-card')).toHaveCount(count)
+  await expect(page.getByTestId('product-card')).toHaveCount(Math.min(12, count))
   await page.getByRole('textbox', { name: 'جستجو در فروشگاه' }).fill('قلبی')
   await page
     .getByRole('button', { name: 'جستجوی محصولات', exact: true })
