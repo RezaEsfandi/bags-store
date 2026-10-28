@@ -36,6 +36,8 @@ test('owner creates scoped staff; direct links and API cannot bypass roles or la
     await page.goto(admin+'/products')
     await expect(page.getByRole('heading',{name:'دسترسی مجاز نیست',exact:true})).toBeVisible()
     expect((await request.get(api+'/admin/products/',{headers:{Authorization:'Bearer '+token}})).status()).toBe(403)
+    await page.goto(admin+'/no-access')
+    await expect(page.getByRole('heading',{name:'دسترسی مجاز نیست',exact:true})).toBeVisible()
   } finally {
     const disabled = await request.patch(api+'/auth/admin/staff/'+staff.id+'/',{headers,data:{is_active:false,roles:[]}})
     expect(disabled.status()).toBe(200)

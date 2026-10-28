@@ -27,7 +27,9 @@ async function mockProduct(page: import('@playwright/test').Page, colored = fals
   const panel = page.locator('.purchase-panel')
   await expect(panel.getByRole('heading', { name: product.name, exact: true })).toBeVisible()
   const published = await (await page.request.get(api+'/products/'+product.slug+'/')).json()
-  return { panel, variantId:published.variants[0].id, colorName:color.name }
+  const intended=published.variants.find((variant:any)=>colored?variant.color?.id===color.id:!variant.color&&!variant.size)
+  expect(intended,'The fixture must expose its intended option').toBeTruthy()
+  return { panel, variantId:intended.id, colorName:color.name }
 }
 
 async function savedVariant(page: import('@playwright/test').Page) {
