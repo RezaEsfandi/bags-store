@@ -1,0 +1,269 @@
+{
+  "name": "فروشگاه نمونه",
+  "content": {
+    "version": 1,
+    "brand": {
+      "name": "فروشگاه نمونه",
+      "tagline": "انتخاب ساده، خرید مطمئن",
+      "description": "فروشگاه نمایشی برای شروع یک پروژه مستقل. اطلاعات و تصاویر پیش از عرضه واقعی تکمیل شوند.",
+      "logo": "/images/store-mark.svg",
+      "logo_alt": "نشان فروشگاه"
+    },
+    "contact": {
+      "phone": "",
+      "mobile": "",
+      "email": "",
+      "address": "",
+      "hours": "در روزهای کاری، پیام‌ها به ترتیب دریافت بررسی می‌شوند.",
+      "instagram": "",
+      "telegram": "",
+      "whatsapp": ""
+    },
+    "announcement": {
+      "enabled": true,
+      "text": "به فروشگاه ما خوش آمدید",
+      "href": ""
+    },
+    "navigation_auto_categories": true,
+    "service_navigation": [
+      {
+        "label": "پیگیری سفارش",
+        "href": "/orders",
+        "enabled": true
+      },
+      {
+        "label": "راهنمای خرید",
+        "href": "/faq",
+        "enabled": true
+      },
+      {
+        "label": "درباره ما",
+        "href": "/about",
+        "enabled": true
+      }
+    ],
+    "navigation": [
+      {
+        "label": "همه محصولات",
+        "href": "/products",
+        "accent": false,
+        "enabled": true
+      },
+      {
+        "label": "جدیدترین‌ها",
+        "href": "/products?sort=newest",
+        "accent": false,
+        "enabled": true
+      }
+    ],
+    "footer": {
+      "customer_title": "خدمات مشتریان",
+      "about_title": "درباره ما",
+      "story_label": "داستان فروشگاه",
+      "credit_text": "",
+      "copyright": "تمامی حقوق محفوظ است.",
+      "description": "محصولات و اطلاعات نمونه‌اند و از پنل مدیریت قابل تغییر هستند.",
+      "newsletter_title": "عضویت در خبرنامه",
+      "newsletter_text": "از تازه‌ترین محصولات و اخبار فروشگاه باخبر شوید.",
+      "customer_links": [
+        {
+          "label": "سوالات متداول",
+          "href": "/faq"
+        },
+        {
+          "label": "راهنمای خرید",
+          "href": "/faq"
+        },
+        {
+          "label": "پیگیری سفارش",
+          "href": "/orders"
+        },
+        {
+          "label": "شرایط ارسال",
+          "href": "/shipping"
+        },
+        {
+          "label": "بازگشت و تعویض",
+          "href": "/returns"
+        }
+      ],
+      "about_links": [
+        {
+          "label": "داستان ما",
+          "href": "/about"
+        },
+        {
+          "label": "تماس با ما",
+          "href": "/contact"
+        },
+        {
+          "label": "حریم خصوصی",
+          "href": "/privacy"
+        },
+        {
+          "label": "نظرات مشتریان",
+          "href": "/reviews"
+        }
+      ]
+    },
+    "home": {
+      "categories_title": "دسته‌بندی محصولات",
+      "categories_subtitle": "محصول مورد نیازتان را پیدا کنید",
+      "benefits_title": "خرید از فروشگاه",
+      "benefits_subtitle": "اطلاعات روشن برای انتخاب بهتر",
+      "hero": {
+        "enabled": true,
+        "eyebrow": "فروشگاه آنلاین",
+        "title": "انتخاب‌های تازه برای شما",
+        "description": "محصولات و جزئیات آن‌ها را ببینید و انتخاب کنید.",
+        "image": "/placeholder-product.svg",
+        "primary_label": "مشاهده محصولات",
+        "primary_href": "/products",
+        "secondary_label": "جدیدترین محصولات",
+        "secondary_href": "/products?sort=newest"
+      },
+      "categories": [
+        {
+          "title": "محصولات",
+          "subtitle": "همه محصولات فروشگاه",
+          "image": "/placeholder-product.svg",
+          "href": "/products",
+          "enabled": true
+        }
+      ],
+      "best_sellers": {
+        "enabled": true,
+        "title": "پرفروش‌ترین‌ها",
+        "subtitle": "محصولات منتخب خریداران",
+        "link_label": "مشاهده همه ←",
+        "href": "/products?sort=popular"
+      },
+      "seasonal": {
+        "enabled": true,
+        "eyebrow": "انتخاب‌های تازه",
+        "title": "کالکشن جدید",
+        "description": "تازه‌ترین محصولات فروشگاه را ببینید.",
+        "image": "/placeholder-product.svg",
+        "cta_label": "دیدن کالکشن",
+        "cta_href": "/products?sort=newest"
+      },
+      "story": {
+        "enabled": true,
+        "eyebrow": "درباره فروشگاه",
+        "title": "داستان ما",
+        "description": "اطلاعات واقعی کسب‌وکار را از پنل مدیریت وارد کنید.",
+        "image": "/placeholder-product.svg",
+        "cta_label": "بیشتر درباره ما",
+        "cta_href": "/about"
+      },
+      "testimonials": {
+        "enabled": true,
+        "title": "دیدگاه خریداران",
+        "subtitle": "تجربه‌های ثبت‌شده مشتریان"
+      }
+    },
+    "benefits": [
+      {
+        "title": "اطلاعات شفاف",
+        "description": "مشخصات و قیمت هر محصول",
+        "icon": "shield",
+        "enabled": true
+      },
+      {
+        "title": "پیگیری سفارش",
+        "description": "مشاهده وضعیت سفارش در حساب کاربری",
+        "icon": "package",
+        "enabled": true
+      }
+    ],
+    "pages": {
+      "about": {
+        "enabled": true,
+        "title": "درباره فروشگاه",
+        "eyebrow": "راهنمای فروشگاه",
+        "description": "با کسب‌وکار ما آشنا شوید.",
+        "image": "",
+        "sections": [
+          {
+            "title": "اطلاعات فروشگاه",
+            "body": "این متن نمونه است. پیش از شروع فروش، اطلاعات و شرایط واقعی کسب‌وکار را از پنل مدیریت منتشر کنید."
+          }
+        ],
+        "cta_label": "مشاهده محصولات",
+        "cta_href": "/products"
+      },
+      "privacy": {
+        "enabled": true,
+        "title": "حریم خصوصی",
+        "eyebrow": "راهنمای فروشگاه",
+        "description": "اطلاعات این صفحه از پنل مدیریت قابل تغییر است.",
+        "image": "",
+        "sections": [
+          {
+            "title": "اطلاعات فروشگاه",
+            "body": "این متن نمونه است. پیش از شروع فروش، اطلاعات و شرایط واقعی کسب‌وکار را از پنل مدیریت منتشر کنید."
+          }
+        ],
+        "cta_label": "تماس با پشتیبانی",
+        "cta_href": "/contact"
+      },
+      "returns": {
+        "enabled": true,
+        "title": "بازگشت و تعویض کالا",
+        "eyebrow": "راهنمای فروشگاه",
+        "description": "اطلاعات این صفحه از پنل مدیریت قابل تغییر است.",
+        "image": "",
+        "sections": [
+          {
+            "title": "اطلاعات فروشگاه",
+            "body": "این متن نمونه است. پیش از شروع فروش، اطلاعات و شرایط واقعی کسب‌وکار را از پنل مدیریت منتشر کنید."
+          }
+        ],
+        "cta_label": "تماس با پشتیبانی",
+        "cta_href": "/contact"
+      },
+      "shipping": {
+        "enabled": true,
+        "title": "راهنمای ارسال",
+        "eyebrow": "راهنمای فروشگاه",
+        "description": "اطلاعات این صفحه از پنل مدیریت قابل تغییر است.",
+        "image": "",
+        "sections": [
+          {
+            "title": "اطلاعات فروشگاه",
+            "body": "این متن نمونه است. پیش از شروع فروش، اطلاعات و شرایط واقعی کسب‌وکار را از پنل مدیریت منتشر کنید."
+          }
+        ],
+        "cta_label": "پیگیری سفارش‌ها",
+        "cta_href": "/orders"
+      },
+      "contact": {
+        "title": "تماس با ما",
+        "eyebrow": "راهنمای فروشگاه",
+        "description": "پرسش یا پیشنهادتان را برای ما بفرستید.",
+        "image": "",
+        "form_title": "برای ما پیام بگذارید",
+        "form_description": "پیام شما در پنل مدیریت ثبت می‌شود."
+      },
+      "faq": {
+        "title": "سؤالات متداول",
+        "eyebrow": "راهنمای فروشگاه",
+        "description": "اطلاعات این صفحه از پنل مدیریت قابل تغییر است.",
+        "items": [
+          {
+            "question": "چگونه سفارش ثبت کنم؟",
+            "answer": "محصول را به سبد اضافه کنید و مراحل ثبت سفارش را ادامه دهید."
+          }
+        ],
+        "cta_title": "پاسخ پرسش‌تان را پیدا نکردید؟",
+        "cta_description": "پیام بگذارید تا تیم پشتیبانی راهنمایی‌تان کند.",
+        "cta_label": "تماس با پشتیبانی",
+        "cta_href": "/contact"
+      }
+    },
+    "seo": {
+      "title": "فروشگاه نمونه",
+      "description": "پایه مستقل فروشگاه آنلاین؛ آماده تغییر محتوا و طراحی."
+    }
+  }
+}

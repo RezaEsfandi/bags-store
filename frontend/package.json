@@ -1,0 +1,38 @@
+{
+  "name": "kids-fashion-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test:server": "node --test tests/server-api.test.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.17.19",
+    "axios": "1.20.0",
+    "clsx": "^2.1.0",
+    "framer-motion": "13.4.3",
+    "lucide-react": "^0.564.0",
+    "next": "16.4.3",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-hook-form": "^7.49.3",
+    "react-hot-toast": "^2.4.1",
+    "react-range": "^1.10.0",
+    "swiper": "14.2.0",
+    "zustand": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "autoprefixer": "^10.0.1",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.3",
+    "postcss": "^8",
+    "tailwindcss": "^3.3.0",
+    "typescript": "^5"
+  }
+}

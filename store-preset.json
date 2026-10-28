@@ -1,0 +1,10 @@
+{
+  "id": "bags-store",
+  "preset": "bags",
+  "name": "فروشگاه کیف نمونه",
+  "ports": {
+    "backend": 8200,
+    "storefront": 3200,
+    "admin": 3202
+  }
+}
