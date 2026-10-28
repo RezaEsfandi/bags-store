@@ -18,9 +18,10 @@ import {
   BarChart3,
   Gift
 } from 'lucide-react'
-import { authUtils, AuthUser } from '../utils/auth'
+import { authUtils, AuthUser, canAccess, staffHome } from '../utils/auth'
 
 const menuItems = [
+  { label: 'کارکنان و دسترسی', icon: Users, path: '/staff' },
   {
     label: 'داشبورد',
     icon: LayoutDashboard,
@@ -106,6 +107,10 @@ const AdminLayout: React.FC = () => {
     // Get current user info
     const user = authUtils.getCurrentUser()
     setCurrentUser(user)
+    import('../utils/api').then(({ apiClient }) => apiClient.get('/auth/admin/me/')).then(({ data }) => {
+      localStorage.setItem('admin_user', JSON.stringify(data))
+      setCurrentUser(data)
+    }).catch(() => { authUtils.logout(); navigate('/login') })
   }, [navigate])
 
   const handleLogout = () => {
@@ -146,7 +151,7 @@ const AdminLayout: React.FC = () => {
         {/* Navigation */}
         <nav className="mt-6 min-h-0 flex-1 overflow-y-auto px-3 pb-4">
           <ul className="space-y-1">
-            {menuItems.map((item) => (
+            {menuItems.filter(item => canAccess(currentUser, item.path)).map((item) => (
               <li key={item.path}>
                 {item.submenu ? (
                   <div>
@@ -289,7 +294,12 @@ const AdminLayout: React.FC = () => {
 
         {/* Page Content */}
         <main className="flex-1 overflow-auto">
-          <Outlet />
+          {currentUser && canAccess(currentUser, location.pathname) ? <Outlet /> : currentUser ? (
+            <div className="p-8"><h1 className="text-xl font-bold">دسترسی مجاز نیست</h1>
+              <p className="my-4">برای این بخش از مدیر فروشگاه دسترسی بگیرید.</p>
+              {staffHome(currentUser) !== '/no-access' && <Link to={staffHome(currentUser)}>بخش مجاز من</Link>}
+            </div>
+          ) : <p>در حال بررسی دسترسی...</p>}
         </main>
       </div>
 

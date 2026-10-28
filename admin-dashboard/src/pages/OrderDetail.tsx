@@ -18,6 +18,7 @@ import {
   Save,
   X,
 } from 'lucide-react'
+import OrderReturnPanel from '../components/OrderReturnPanel'
 import { apiClient, apiUtils } from '../utils/api'
 
 interface OrderItem {
@@ -388,6 +389,8 @@ const OrderDetail: React.FC = () => {
           </div>
         </div>
       </div>
+
+      <OrderReturnPanel orderId={order.id} total={order.total} onUpdated={fetchOrderDetails} />
 
       {/* Order Items */}
       <div className="dashboard-card mb-6">

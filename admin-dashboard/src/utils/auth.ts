@@ -8,6 +8,8 @@ export interface AuthUser {
   name: string
   email: string
   role: string
+  roles?: string[]
+  is_superuser?: boolean
 }
 
 export const authUtils = {
@@ -65,4 +67,18 @@ export const authUtils = {
   isAuthenticated: (): boolean => {
     return !!localStorage.getItem('admin_token')
   }
+}
+
+export function canAccess(user: AuthUser | null, path: string): boolean {
+  if (!user) return false
+  if (user.is_superuser) return true
+  const segment = path.split('/')[1]
+  const role = ['orders', 'customers', 'discounts'].includes(segment) ? 'orders'
+    : ['products', 'categories', 'brands', 'options', 'media'].includes(segment) ? 'inventory'
+    : ['reviews', 'messages', 'site-content'].includes(segment) ? 'content' : null
+  return !!role && !!user.roles?.includes(role)
+}
+
+export function staffHome(user: AuthUser | null): string {
+  return ['/dashboard', '/orders', '/products', '/site-content'].find(path => canAccess(user, path)) || '/no-access'
 }

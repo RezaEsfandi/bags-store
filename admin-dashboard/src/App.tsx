@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { authUtils, staffHome } from './utils/auth'
 
 const AdminLayout = lazy(() => import('./components/AdminLayout'))
 const LoginPage = lazy(() => import('./pages/LoginPage'))
@@ -20,6 +21,7 @@ const Reports = lazy(() => import('./pages/Reports'))
 const Logs = lazy(() => import('./pages/Logs'))
 const Messages = lazy(() => import('./pages/Messages'))
 const CatalogOptions = lazy(() => import('./pages/CatalogOptions'))
+const Staff = lazy(() => import('./pages/Staff'))
 const SiteContent = lazy(() => import('./pages/SiteContent'))
 
 import './index.css'
@@ -38,7 +40,9 @@ const App: React.FC = () => {
           <Route path="/login" element={<LoginPage />} />
 
           <Route path="/" element={<AdminLayout />}>
-            <Route index element={<Navigate to="/dashboard" replace />} />
+            <Route index element={<Navigate to={staffHome(authUtils.getCurrentUser())} replace />} />
+            <Route path="staff" element={<Staff />} />
+            <Route path="no-access" element={<div />} />
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="orders" element={<OrdersList />} />
             <Route path="orders/:id" element={<OrderDetail />} />

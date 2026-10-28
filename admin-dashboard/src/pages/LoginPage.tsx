@@ -1,3 +1,4 @@
+import { staffHome } from '../utils/auth'
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Lock, Mail, Eye, EyeOff, Package, AlertCircle } from 'lucide-react'
@@ -21,7 +22,7 @@ const LoginPage: React.FC = () => {
       const result = await authUtils.login(email, password)
       
       if (result.success) {
-        navigate('/dashboard')
+        navigate(staffHome(authUtils.getCurrentUser()))
       } else {
         setError(result.error || 'خطا در ورود به سیستم')
       }
