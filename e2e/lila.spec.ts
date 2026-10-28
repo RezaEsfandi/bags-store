@@ -1,6 +1,11 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 
 const base = process.env.LILA_URL || 'http://localhost:3200'
+
+async function showRemainingCatalogProducts(page: Page) {
+  const more = page.getByRole('button', { name: 'نمایش کیف‌های بیشتر', exact: true })
+  while (await more.isVisible()) await more.click()
+}
 test('LILA homepage renders the editorial sections and search works', async ({
   page,
 }) => {
@@ -147,6 +152,7 @@ test('mobile navigation, filter drawer, quick view and gallery are usable', asyn
     .getByRole('button', { name: /دیدن .* کیف/ })
     .click()
   await expect(page).toHaveURL(/color=pink/)
+  await showRemainingCatalogProducts(page)
   await page.getByRole('button', { name: 'مشاهده سریع کیف مجلسی رُز' }).click()
   await page
     .getByRole('dialog')
@@ -253,6 +259,7 @@ test('quick view to cart restores a connected keyboard target', async ({
   page,
 }) => {
   await page.goto(base + '/shop')
+  await showRemainingCatalogProducts(page)
   await page.getByRole('button', { name: 'مشاهده سریع کیف مجلسی رُز' }).click()
   await page
     .getByRole('dialog')
