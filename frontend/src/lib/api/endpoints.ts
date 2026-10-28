@@ -5,7 +5,7 @@ export const authAPI = {
   verifyOTP: (mobile: string, code: string) => apiClient.post('/auth/verify-otp/', { mobile, code }),
   getProfile: () => apiClient.get('/auth/profile/'),
   updateProfile: (data: unknown) => apiClient.patch('/auth/profile/', data),
-  logout: (refresh: string) => apiClient.post('/auth/logout/', { refresh }),
+  logout: (refresh: string, access?: string | null) => apiClient.post('/auth/logout/', { refresh }, access ? { headers: { Authorization: `Bearer ${access}` } } : undefined),
 }
 
 export const categoryAPI = {

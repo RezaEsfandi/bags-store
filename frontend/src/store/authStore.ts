@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { setAuthToken, setRefreshToken, setUser, removeAuthToken, getUser, getAuthToken } from '@/lib/api/auth'
+import { setAuthToken, setRefreshToken, setUser, removeAuthToken, getUser, getAuthToken, subscribeSessionChanges } from '@/lib/api/auth'
 
 interface User {
   id: number
@@ -20,8 +20,8 @@ interface AuthState {
 
 export const useAuthStore = create<AuthState>()(
   persist(
-    (set, get) => ({
-      user: getUser(),
+    (set) => ({
+      user: getUser<User>(),
       isAuthenticated: !!getAuthToken() && !!getUser(),
       
       login: (accessToken, refreshToken, user) => {
@@ -38,6 +38,7 @@ export const useAuthStore = create<AuthState>()(
       
       updateUser: (userData) => {
         set((state) => {
+          if (!state.user || !state.isAuthenticated) return state
           const updatedUser = { ...state.user, ...userData } as User
           setUser(updatedUser)
           return { user: updatedUser }
@@ -46,6 +47,16 @@ export const useAuthStore = create<AuthState>()(
     }),
     {
       name: 'auth-storage',
+      // Token storage is authoritative; persisted booleans cannot revive a logged-out session.
+      merge: (_persisted, current) => {
+        const user = getUser<User>()
+        return { ...current, user: getAuthToken() ? user : null, isAuthenticated: !!getAuthToken() && !!user }
+      },
     }
   )
 )
+
+subscribeSessionChanges(() => {
+  const user = getAuthToken() ? getUser<User>() : null
+  useAuthStore.setState({ user, isAuthenticated: !!user })
+})
