@@ -44,7 +44,7 @@ class ConcurrentReturnTests(TransactionTestCase):
             return [future.result(timeout=30) for future in futures]
 
     def test_simultaneous_receipts_restore_stock_exactly_once(self):
-        self.assertEqual(self.compete('receive', {'confirmed': True}), [200, 200])
+        self.assertEqual(self.compete('receive', {'confirmed': True, 'restock': True}), [200, 200])
         self.variant.refresh_from_db()
         self.assertEqual(self.variant.stock, 10)
         self.record.refresh_from_db()
@@ -53,7 +53,7 @@ class ConcurrentReturnTests(TransactionTestCase):
     def test_simultaneous_matching_refund_evidence_is_idempotent(self):
         client = APIClient()
         client.force_authenticate(self.owner)
-        self.assertEqual(client.post(f'/api/v1/admin/returns/{self.record.pk}/receive/', {'confirmed': True}, format='json').status_code, 200)
+        self.assertEqual(client.post(f'/api/v1/admin/returns/{self.record.pk}/receive/', {'confirmed': True, 'restock': True}, format='json').status_code, 200)
         self.assertEqual(self.compete('record-refund', {'amount': 200, 'reference': 'EXTERNAL-LAB-1', 'note': 'Test evidence'}), [200, 200])
         self.variant.refresh_from_db()
         self.record.refresh_from_db()

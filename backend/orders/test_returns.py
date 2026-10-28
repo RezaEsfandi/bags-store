@@ -37,6 +37,25 @@ class ReturnWorkflowTests(TestCase):
         self.assertEqual(self.client.get(self.url).status_code, 404)
         self.assertEqual(self.client.post(self.url, {'reason': 'Wrong owner'}).status_code, 404)
 
+    def test_damaged_return_can_be_received_and_refunded_without_restocking(self):
+        rid = self.request_return()
+        self.assertEqual(self.action(rid, 'review', {'decision': 'approved'}).status_code, 200)
+        self.assertEqual(self.action(rid, 'receive', {'confirmed': True}).status_code, 200)
+        self.variant.refresh_from_db()
+        self.assertEqual(self.variant.stock, 8)
+        self.assertFalse(ReturnRequest.objects.get(pk=rid).restocked)
+        self.assertEqual(self.action(rid, 'record-refund', {'amount': 200, 'reference': 'MANUAL-DAMAGED-1', 'note': 'External refund evidence'}).status_code, 200)
+        self.variant.refresh_from_db()
+        self.assertEqual(self.variant.stock, 8)
+
+    def test_duplicate_receipt_cannot_change_the_recorded_inventory_decision(self):
+        rid = self.request_return()
+        self.assertEqual(self.action(rid, 'review', {'decision': 'approved'}).status_code, 200)
+        self.assertEqual(self.action(rid, 'receive', {'confirmed': True, 'restock': False}).status_code, 200)
+        self.assertEqual(self.action(rid, 'receive', {'confirmed': True, 'restock': True}).status_code, 400)
+        self.variant.refresh_from_db()
+        self.assertEqual(self.variant.stock, 8)
+
     def test_customer_return_response_hides_internal_refund_evidence_and_staff_ids(self):
         rid = self.request_return()
         ReturnRequest.objects.filter(pk=rid).update(refund_note='Internal bank reconciliation', refunded_by=self.admin)
@@ -66,8 +85,8 @@ class ReturnWorkflowTests(TestCase):
         self.assertEqual(self.action(rid, 'review', {'decision': 'approved'}).status_code, 200)
         self.assertEqual(self.action(rid, 'record-refund', {'amount': 200, 'reference': 'BANK-1', 'note': 'Transferred'}).status_code, 400)
         self.assertEqual(self.action(rid, 'receive').status_code, 400)
-        self.assertEqual(self.action(rid, 'receive', {'confirmed': True}).status_code, 200)
-        self.assertEqual(self.action(rid, 'receive', {'confirmed': True}).status_code, 200)
+        self.assertEqual(self.action(rid, 'receive', {'confirmed': True, 'restock': True}).status_code, 200)
+        self.assertEqual(self.action(rid, 'receive', {'confirmed': True, 'restock': True}).status_code, 200)
         self.variant.refresh_from_db()
         self.assertEqual(self.variant.stock, 10)
 

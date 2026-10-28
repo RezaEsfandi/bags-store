@@ -177,6 +177,7 @@ class ReturnRequest(models.Model):
     refunded_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, null=True, related_name='+')
     reviewed_at = models.DateTimeField(null=True)
     received_at = models.DateTimeField(null=True)
+    restocked = models.BooleanField(default=False)
     refunded_at = models.DateTimeField(null=True)
     refund_amount = models.DecimalField(max_digits=10, decimal_places=0, null=True)
     refund_reference = models.CharField(max_length=255, blank=True)

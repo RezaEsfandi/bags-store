@@ -44,6 +44,11 @@ class RefundSerializer(serializers.Serializer):
     note = serializers.CharField(max_length=2000)
 
 
+class ReceiptSerializer(serializers.Serializer):
+    confirmed = serializers.BooleanField()
+    restock = serializers.BooleanField(default=False)
+
+
 class CustomerReturnView(APIView):
     permission_classes = [IsAuthenticated]
 
@@ -109,15 +114,22 @@ class AdminReturnViewSet(viewsets.ReadOnlyModelViewSet):
     @action(detail=True, methods=['post'])
     @transaction.atomic
     def receive(self, request, pk=None):
+        data = ReceiptSerializer(data=request.data)
+        data.is_valid(raise_exception=True)
+        restock = data.validated_data['restock']
         obj = self.locked()
         if obj.status in {'received', 'refunded'}:
+            if obj.restocked != restock:
+                raise serializers.ValidationError('Receipt already recorded with a different inventory decision.')
             return Response(self.get_serializer(obj).data)
-        if obj.status != 'approved' or request.data.get('confirmed') is not True:
+        if obj.status != 'approved' or not data.validated_data['confirmed']:
             raise serializers.ValidationError('Approval and confirmation of all returned goods are required.')
         self.validate_paid_order(obj)
-        for item in obj.order.items.order_by('variant_id'):
-            ProductVariant.objects.filter(pk=item.variant_id).update(stock=F('stock') + item.quantity)
+        if restock:
+            for item in obj.order.items.order_by('variant_id'):
+                ProductVariant.objects.filter(pk=item.variant_id).update(stock=F('stock') + item.quantity)
         obj.status = 'received'
+        obj.restocked = restock
         obj.received_at = timezone.now()
         obj.received_by = request.user
         obj.save()
