@@ -8,7 +8,7 @@ import type { Product } from '@/lib/lila/types'
 import { useLilaStore } from '@/store/lila-store'
 import { isLocalMedia } from '@/lib/lila/api-catalog'
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product, eager = false }: { product: Product; eager?: boolean }) {
   const wishlist = useLilaStore((s) => s.wishlist),
     toggleWish = useLilaStore((s) => s.toggleWish),
     setQuickView = useLilaStore((s) => s.setQuickView)
@@ -27,6 +27,8 @@ export function ProductCard({ product }: { product: Product }) {
             src={product.images[0]}
             unoptimized={isLocalMedia(product.images[0])}
             alt={product.name}
+            loading={eager ? 'eager' : 'lazy'}
+            fetchPriority={eager ? 'high' : undefined}
             fill
             sizes="(max-width: 639px) 48vw, (max-width: 1023px) 30vw, 210px"
             className="product-image"
@@ -103,14 +105,16 @@ export function ProductCard({ product }: { product: Product }) {
 export function ProductGrid({
   products,
   className = '',
+  priorityCount = 0,
 }: {
   products: Product[]
   className?: string
+  priorityCount?: number
 }) {
   return (
     <div className={`product-grid ${className}`}>
-      {products.map((p) => (
-        <ProductCard key={p.id} product={p} />
+      {products.map((p, index) => (
+        <ProductCard key={p.id} product={p} eager={index < priorityCount} />
       ))}
     </div>
   )

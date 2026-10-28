@@ -30,7 +30,7 @@ function CatalogResults({ products }: { products: Product[] }) {
     }
   }, [count])
   return <div ref={grid}>
-    <ProductGrid products={products.slice(0, count)} className="catalog-product-grid" />
+    <ProductGrid products={products.slice(0, count)} className="catalog-product-grid" priorityCount={2} />
     <div className="catalog-load-more">
       <p role="status">نمایش {Math.min(count, products.length).toLocaleString('fa-IR')} از {products.length.toLocaleString('fa-IR')} کیف</p>
       {count < products.length && <button className="lila-button button-outline" onClick={() => { focusIndex.current = count; setCount(value => value + 12) }}>نمایش کیف‌های بیشتر</button>}

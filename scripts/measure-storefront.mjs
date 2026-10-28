@@ -15,7 +15,7 @@ try {
     const page = await context.newPage()
     await page.addInitScript(() => {
       window.__lab = { lcp:0, cls:0, tbt:0 }
-      new PerformanceObserver(list => { for (const e of list.getEntries()) window.__lab.lcp = e.startTime }).observe({type:'largest-contentful-paint',buffered:true})
+      new PerformanceObserver(list => { for (const e of list.getEntries()) { window.__lab.lcp = e.startTime; window.__lab.lcpTarget = {tag:e.element?.tagName,className:e.element?.getAttribute('class'),url:e.url} } }).observe({type:'largest-contentful-paint',buffered:true})
       new PerformanceObserver(list => { for (const e of list.getEntries()) if (!e.hadRecentInput) window.__lab.cls += e.value }).observe({type:'layout-shift',buffered:true})
       new PerformanceObserver(list => { for (const e of list.getEntries()) window.__lab.tbt += Math.max(0,e.duration-50) }).observe({type:'longtask',buffered:true})
     })
@@ -28,7 +28,7 @@ try {
     cdp.on('Network.loadingFinished', data => { bytes += data.encodedDataLength })
     const response = await page.goto(base+route, {waitUntil:'load',timeout:90000})
     await page.waitForTimeout(3000)
-    const metrics = await page.evaluate(() => ({...window.__lab,ttfb:performance.getEntriesByType('navigation')[0].responseStart,brokenImages:[...document.images].filter(i => i.complete && i.naturalWidth===0).map(i=>i.getAttribute('src'))}))
+    const metrics = await page.evaluate(() => ({...window.__lab,ttfb:performance.getEntriesByType('navigation')[0].responseStart,slowResources:performance.getEntriesByType('resource').sort((a,b)=>b.duration-a.duration).slice(0,5).map(r=>({url:r.name,type:r.initiatorType,start:r.startTime,duration:r.duration})),brokenImages:[...document.images].filter(i => i.complete && i.naturalWidth===0).map(i=>i.getAttribute('src'))}))
     results.push({route,status:response.status(),...metrics,bytes})
     await context.close()
   }
