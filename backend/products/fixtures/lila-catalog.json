@@ -1,0 +1,988 @@
+{
+  "brand": {
+    "name": "لیلا",
+    "latin": "LILA",
+    "tagline": "بیشتر از یک کیف، یک حال خوب",
+    "description": "کیف‌هایی برای خودِ خودت؛ انتخاب‌های کوچک برای حال‌وهوای قشنگ هر روز.",
+    "announcement": "یه کیف جدید، یه حال خوب جدید ✨"
+  },
+  "categories": [
+    {
+      "id": "shoulder",
+      "name": "کیف دوشی",
+      "image": "lilac"
+    },
+    {
+      "id": "handbag",
+      "name": "کیف دستی",
+      "image": "ivory"
+    },
+    {
+      "id": "mini",
+      "name": "مینی‌بگ",
+      "image": "heart"
+    },
+    {
+      "id": "evening",
+      "name": "کیف مجلسی",
+      "image": "pearl"
+    },
+    {
+      "id": "everyday",
+      "name": "کیف روزمره",
+      "image": "sand"
+    },
+    {
+      "id": "backpack",
+      "name": "کوله‌پشتی",
+      "image": "backpack"
+    }
+  ],
+  "palette": [
+    {
+      "id": "pink",
+      "name": "صورتی",
+      "hex": "#DFA0B6",
+      "surface": "#F8E4EB"
+    },
+    {
+      "id": "lilac",
+      "name": "یاسی",
+      "hex": "#B5A0CD",
+      "surface": "#F1E9FA"
+    },
+    {
+      "id": "cream",
+      "name": "کرم",
+      "hex": "#D9CBB9",
+      "surface": "#F4EFE7"
+    },
+    {
+      "id": "black",
+      "name": "مشکی",
+      "hex": "#343237",
+      "surface": "#EEECEE"
+    },
+    {
+      "id": "brown",
+      "name": "قهوه‌ای",
+      "hex": "#8E5F47",
+      "surface": "#F0E3DA"
+    },
+    {
+      "id": "blue",
+      "name": "آبی",
+      "hex": "#657E94",
+      "surface": "#E9EFF5"
+    }
+  ],
+  "products": [
+    {
+      "id": "lila-rose",
+      "slug": "rose",
+      "name": "کیف مجلسی رُز",
+      "category": "evening",
+      "price": 1790000,
+      "material": "چرم مصنوعی",
+      "description": "کیف مجلسی رُز، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "pink",
+          "name": "صورتی",
+          "hex": "#DFA0B6",
+          "surface": "#F8E4EB",
+          "stock": 5
+        },
+        {
+          "id": "cream",
+          "name": "کرم",
+          "hex": "#D9CBB9",
+          "surface": "#F4EFE7",
+          "stock": 6
+        },
+        {
+          "id": "lilac",
+          "name": "یاسی",
+          "hex": "#B5A0CD",
+          "surface": "#F1E9FA",
+          "stock": 0
+        }
+      ],
+      "images": [
+        "/images/lila/rose.webp",
+        "/images/lila/rose-detail.webp"
+      ],
+      "isNew": true,
+      "trending": false,
+      "dimensions": "۲۵ × ۲۰ × ۱۰ سانتی‌متر",
+      "createdAt": 30
+    },
+    {
+      "id": "lila-lilac",
+      "slug": "lilac",
+      "name": "کیف دوشی لاسی",
+      "category": "shoulder",
+      "price": 1290000,
+      "material": "چرم مصنوعی",
+      "description": "کیف دوشی لاسی، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "lilac",
+          "name": "یاسی",
+          "hex": "#B5A0CD",
+          "surface": "#F1E9FA",
+          "stock": 5
+        },
+        {
+          "id": "cream",
+          "name": "کرم",
+          "hex": "#D9CBB9",
+          "surface": "#F4EFE7",
+          "stock": 6
+        },
+        {
+          "id": "pink",
+          "name": "صورتی",
+          "hex": "#DFA0B6",
+          "surface": "#F8E4EB",
+          "stock": 7
+        }
+      ],
+      "images": [
+        "/images/lila/lilac.webp",
+        "/images/lila/lilac-detail.webp"
+      ],
+      "isNew": true,
+      "trending": true,
+      "dimensions": "۲۵ × ۲۰ × ۱۰ سانتی‌متر",
+      "createdAt": 29
+    },
+    {
+      "id": "lila-cocoa",
+      "slug": "cocoa",
+      "name": "کیف روزمره ملی",
+      "category": "everyday",
+      "price": 1150000,
+      "material": "چرم مصنوعی",
+      "description": "کیف روزمره ملی، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "brown",
+          "name": "قهوه‌ای",
+          "hex": "#8E5F47",
+          "surface": "#F0E3DA",
+          "stock": 5
+        },
+        {
+          "id": "black",
+          "name": "مشکی",
+          "hex": "#343237",
+          "surface": "#EEECEE",
+          "stock": 6
+        },
+        {
+          "id": "cream",
+          "name": "کرم",
+          "hex": "#D9CBB9",
+          "surface": "#F4EFE7",
+          "stock": 7
+        }
+      ],
+      "images": [
+        "/images/lila/cocoa.webp",
+        "/images/lila/cocoa-detail.webp"
+      ],
+      "isNew": true,
+      "trending": false,
+      "dimensions": "۲۵ × ۲۰ × ۱۰ سانتی‌متر",
+      "createdAt": 28
+    },
+    {
+      "id": "lila-ivory",
+      "slug": "ivory",
+      "name": "کیف دستی آوا",
+      "category": "handbag",
+      "price": 1690000,
+      "material": "چرم مصنوعی",
+      "description": "کیف دستی آوا، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "cream",
+          "name": "کرم",
+          "hex": "#D9CBB9",
+          "surface": "#F4EFE7",
+          "stock": 5
+        },
+        {
+          "id": "pink",
+          "name": "صورتی",
+          "hex": "#DFA0B6",
+          "surface": "#F8E4EB",
+          "stock": 6
+        },
+        {
+          "id": "brown",
+          "name": "قهوه‌ای",
+          "hex": "#8E5F47",
+          "surface": "#F0E3DA",
+          "stock": 0
+        }
+      ],
+      "images": [
+        "/images/lila/ivory.webp",
+        "/images/lila/ivory-detail.webp"
+      ],
+      "isNew": true,
+      "trending": false,
+      "dimensions": "۲۵ × ۲۰ × ۱۰ سانتی‌متر",
+      "createdAt": 27
+    },
+    {
+      "id": "lila-noir",
+      "slug": "noir",
+      "name": "کیف دستی کلاسیک",
+      "category": "handbag",
+      "price": 1490000,
+      "originalPrice": 1850000,
+      "material": "چرم مصنوعی",
+      "description": "کیف دستی کلاسیک، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "black",
+          "name": "مشکی",
+          "hex": "#343237",
+          "surface": "#EEECEE",
+          "stock": 5
+        },
+        {
+          "id": "brown",
+          "name": "قهوه‌ای",
+          "hex": "#8E5F47",
+          "surface": "#F0E3DA",
+          "stock": 6
+        },
+        {
+          "id": "cream",
+          "name": "کرم",
+          "hex": "#D9CBB9",
+          "surface": "#F4EFE7",
+          "stock": 7
+        }
+      ],
+      "images": [
+        "/images/lila/noir.webp",
+        "/images/lila/noir-detail.webp"
+      ],
+      "isNew": true,
+      "trending": false,
+      "dimensions": "۲۵ × ۲۰ × ۱۰ سانتی‌متر",
+      "createdAt": 26
+    },
+    {
+      "id": "lila-bow",
+      "slug": "bow",
+      "name": "مینی‌بگ پاپیون",
+      "category": "mini",
+      "price": 980000,
+      "material": "چرم مصنوعی",
+      "description": "مینی‌بگ پاپیون، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "pink",
+          "name": "صورتی",
+          "hex": "#DFA0B6",
+          "surface": "#F8E4EB",
+          "stock": 5
+        },
+        {
+          "id": "black",
+          "name": "مشکی",
+          "hex": "#343237",
+          "surface": "#EEECEE",
+          "stock": 6
+        },
+        {
+          "id": "lilac",
+          "name": "یاسی",
+          "hex": "#B5A0CD",
+          "surface": "#F1E9FA",
+          "stock": 7
+        }
+      ],
+      "images": [
+        "/images/lila/bow.webp",
+        "/images/lila/bow-detail.webp"
+      ],
+      "isNew": true,
+      "trending": false,
+      "dimensions": "۱۸ × ۱۳ × ۷ سانتی‌متر",
+      "createdAt": 25
+    },
+    {
+      "id": "lila-luna",
+      "slug": "luna",
+      "name": "کیف دوشی لونا",
+      "category": "shoulder",
+      "price": 1290000,
+      "material": "چرم مصنوعی",
+      "description": "کیف دوشی لونا، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "cream",
+          "name": "کرم",
+          "hex": "#D9CBB9",
+          "surface": "#F4EFE7",
+          "stock": 5
+        },
+        {
+          "id": "pink",
+          "name": "صورتی",
+          "hex": "#DFA0B6",
+          "surface": "#F8E4EB",
+          "stock": 6
+        },
+        {
+          "id": "black",
+          "name": "مشکی",
+          "hex": "#343237",
+          "surface": "#EEECEE",
+          "stock": 0
+        }
+      ],
+      "images": [
+        "/images/lila/luna.webp",
+        "/images/lila/luna-detail.webp"
+      ],
+      "isNew": true,
+      "trending": true,
+      "dimensions": "۲۵ × ۲۰ × ۱۰ سانتی‌متر",
+      "createdAt": 24
+    },
+    {
+      "id": "lila-denim",
+      "slug": "denim",
+      "name": "کیف دوشی دنیم",
+      "category": "shoulder",
+      "price": 1390000,
+      "material": "پارچه",
+      "description": "کیف دوشی دنیم، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "blue",
+          "name": "آبی",
+          "hex": "#657E94",
+          "surface": "#E9EFF5",
+          "stock": 5
+        },
+        {
+          "id": "black",
+          "name": "مشکی",
+          "hex": "#343237",
+          "surface": "#EEECEE",
+          "stock": 6
+        }
+      ],
+      "images": [
+        "/images/lila/denim.webp",
+        "/images/lila/denim-detail.webp"
+      ],
+      "isNew": false,
+      "trending": true,
+      "dimensions": "۲۵ × ۲۰ × ۱۰ سانتی‌متر",
+      "createdAt": 23
+    },
+    {
+      "id": "lila-heart",
+      "slug": "heart",
+      "name": "مینی‌بگ قلبی",
+      "category": "mini",
+      "price": 990000,
+      "material": "چرم مصنوعی",
+      "description": "مینی‌بگ قلبی، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "pink",
+          "name": "صورتی",
+          "hex": "#DFA0B6",
+          "surface": "#F8E4EB",
+          "stock": 5
+        },
+        {
+          "id": "lilac",
+          "name": "یاسی",
+          "hex": "#B5A0CD",
+          "surface": "#F1E9FA",
+          "stock": 6
+        },
+        {
+          "id": "cream",
+          "name": "کرم",
+          "hex": "#D9CBB9",
+          "surface": "#F4EFE7",
+          "stock": 7
+        }
+      ],
+      "images": [
+        "/images/lila/heart.webp",
+        "/images/lila/heart-detail.webp"
+      ],
+      "isNew": false,
+      "trending": true,
+      "dimensions": "۱۸ × ۱۳ × ۷ سانتی‌متر",
+      "createdAt": 22
+    },
+    {
+      "id": "lila-moon",
+      "slug": "moon",
+      "name": "کیف دوشی مون",
+      "category": "shoulder",
+      "price": 1250000,
+      "material": "چرم مصنوعی",
+      "description": "کیف دوشی مون، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "black",
+          "name": "مشکی",
+          "hex": "#343237",
+          "surface": "#EEECEE",
+          "stock": 5
+        },
+        {
+          "id": "brown",
+          "name": "قهوه‌ای",
+          "hex": "#8E5F47",
+          "surface": "#F0E3DA",
+          "stock": 6
+        }
+      ],
+      "images": [
+        "/images/lila/moon.webp",
+        "/images/lila/moon-detail.webp"
+      ],
+      "isNew": false,
+      "trending": true,
+      "dimensions": "۲۵ × ۲۰ × ۱۰ سانتی‌متر",
+      "createdAt": 21
+    },
+    {
+      "id": "lila-cara",
+      "slug": "cara",
+      "name": "کیف دستی کارا",
+      "category": "handbag",
+      "price": 1590000,
+      "material": "چرم مصنوعی",
+      "description": "کیف دستی کارا، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "brown",
+          "name": "قهوه‌ای",
+          "hex": "#8E5F47",
+          "surface": "#F0E3DA",
+          "stock": 5
+        },
+        {
+          "id": "cream",
+          "name": "کرم",
+          "hex": "#D9CBB9",
+          "surface": "#F4EFE7",
+          "stock": 6
+        }
+      ],
+      "images": [
+        "/images/lila/cara.webp",
+        "/images/lila/cara-detail.webp"
+      ],
+      "isNew": false,
+      "trending": true,
+      "dimensions": "۲۵ × ۲۰ × ۱۰ سانتی‌متر",
+      "createdAt": 20
+    },
+    {
+      "id": "lila-backpack",
+      "slug": "backpack",
+      "name": "کوله‌پشتی ویولا",
+      "category": "backpack",
+      "price": 1450000,
+      "material": "چرم مصنوعی",
+      "description": "کوله‌پشتی ویولا، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "lilac",
+          "name": "یاسی",
+          "hex": "#B5A0CD",
+          "surface": "#F1E9FA",
+          "stock": 5
+        },
+        {
+          "id": "pink",
+          "name": "صورتی",
+          "hex": "#DFA0B6",
+          "surface": "#F8E4EB",
+          "stock": 6
+        },
+        {
+          "id": "cream",
+          "name": "کرم",
+          "hex": "#D9CBB9",
+          "surface": "#F4EFE7",
+          "stock": 7
+        }
+      ],
+      "images": [
+        "/images/lila/backpack.webp",
+        "/images/lila/backpack-detail.webp"
+      ],
+      "isNew": false,
+      "trending": true,
+      "dimensions": "۲۸ × ۳۳ × ۱۲ سانتی‌متر",
+      "createdAt": 19
+    },
+    {
+      "id": "lila-pearl",
+      "slug": "pearl",
+      "name": "کیف مجلسی مروارید",
+      "category": "evening",
+      "price": 1890000,
+      "material": "مروارید و پارچه",
+      "description": "کیف مجلسی مروارید، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "cream",
+          "name": "کرم",
+          "hex": "#D9CBB9",
+          "surface": "#F4EFE7",
+          "stock": 5
+        },
+        {
+          "id": "pink",
+          "name": "صورتی",
+          "hex": "#DFA0B6",
+          "surface": "#F8E4EB",
+          "stock": 6
+        }
+      ],
+      "images": [
+        "/images/lila/pearl.webp",
+        "/images/lila/pearl-detail.webp"
+      ],
+      "isNew": false,
+      "trending": false,
+      "dimensions": "۲۵ × ۲۰ × ۱۰ سانتی‌متر",
+      "createdAt": 18
+    },
+    {
+      "id": "lila-sand",
+      "slug": "sand",
+      "name": "کیف روزمره سَند",
+      "category": "everyday",
+      "price": 1190000,
+      "originalPrice": 1450000,
+      "material": "چرم مصنوعی",
+      "description": "کیف روزمره سَند، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "cream",
+          "name": "کرم",
+          "hex": "#D9CBB9",
+          "surface": "#F4EFE7",
+          "stock": 5
+        },
+        {
+          "id": "brown",
+          "name": "قهوه‌ای",
+          "hex": "#8E5F47",
+          "surface": "#F0E3DA",
+          "stock": 6
+        },
+        {
+          "id": "black",
+          "name": "مشکی",
+          "hex": "#343237",
+          "surface": "#EEECEE",
+          "stock": 7
+        }
+      ],
+      "images": [
+        "/images/lila/sand.webp",
+        "/images/lila/sand-detail.webp"
+      ],
+      "isNew": false,
+      "trending": false,
+      "dimensions": "۲۵ × ۲۰ × ۱۰ سانتی‌متر",
+      "createdAt": 17
+    },
+    {
+      "id": "lila-cloud",
+      "slug": "cloud",
+      "name": "مینی‌بگ ابری",
+      "category": "mini",
+      "price": 890000,
+      "material": "چرم مصنوعی",
+      "description": "مینی‌بگ ابری، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "lilac",
+          "name": "یاسی",
+          "hex": "#B5A0CD",
+          "surface": "#F1E9FA",
+          "stock": 5
+        },
+        {
+          "id": "pink",
+          "name": "صورتی",
+          "hex": "#DFA0B6",
+          "surface": "#F8E4EB",
+          "stock": 6
+        },
+        {
+          "id": "cream",
+          "name": "کرم",
+          "hex": "#D9CBB9",
+          "surface": "#F4EFE7",
+          "stock": 7
+        }
+      ],
+      "images": [
+        "/images/lila/cloud.webp",
+        "/images/lila/cloud-detail.webp"
+      ],
+      "isNew": true,
+      "trending": false,
+      "dimensions": "۱۸ × ۱۳ × ۷ سانتی‌متر",
+      "createdAt": 16
+    },
+    {
+      "id": "lila-night",
+      "slug": "night",
+      "name": "کیف مجلسی شب",
+      "category": "evening",
+      "price": 1090000,
+      "material": "ساتن",
+      "description": "کیف مجلسی شب، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "black",
+          "name": "مشکی",
+          "hex": "#343237",
+          "surface": "#EEECEE",
+          "stock": 5
+        },
+        {
+          "id": "pink",
+          "name": "صورتی",
+          "hex": "#DFA0B6",
+          "surface": "#F8E4EB",
+          "stock": 6
+        }
+      ],
+      "images": [
+        "/images/lila/night.webp",
+        "/images/lila/night-detail.webp"
+      ],
+      "isNew": false,
+      "trending": false,
+      "dimensions": "۲۵ × ۲۰ × ۱۰ سانتی‌متر",
+      "createdAt": 15
+    },
+    {
+      "id": "lila-braid",
+      "slug": "braid",
+      "name": "کیف دوشی بافت",
+      "category": "shoulder",
+      "price": 1790000,
+      "material": "چرم مصنوعی",
+      "description": "کیف دوشی بافت، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "brown",
+          "name": "قهوه‌ای",
+          "hex": "#8E5F47",
+          "surface": "#F0E3DA",
+          "stock": 5
+        },
+        {
+          "id": "black",
+          "name": "مشکی",
+          "hex": "#343237",
+          "surface": "#EEECEE",
+          "stock": 6
+        },
+        {
+          "id": "cream",
+          "name": "کرم",
+          "hex": "#D9CBB9",
+          "surface": "#F4EFE7",
+          "stock": 7
+        }
+      ],
+      "images": [
+        "/images/lila/braid.webp",
+        "/images/lila/braid-detail.webp"
+      ],
+      "isNew": false,
+      "trending": false,
+      "dimensions": "۲۵ × ۲۰ × ۱۰ سانتی‌متر",
+      "createdAt": 14
+    },
+    {
+      "id": "lila-canvas",
+      "slug": "canvas",
+      "name": "کوله‌پشتی سفر",
+      "category": "backpack",
+      "price": 1290000,
+      "material": "پارچه",
+      "description": "کوله‌پشتی سفر، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "cream",
+          "name": "کرم",
+          "hex": "#D9CBB9",
+          "surface": "#F4EFE7",
+          "stock": 5
+        },
+        {
+          "id": "brown",
+          "name": "قهوه‌ای",
+          "hex": "#8E5F47",
+          "surface": "#F0E3DA",
+          "stock": 6
+        }
+      ],
+      "images": [
+        "/images/lila/canvas.webp",
+        "/images/lila/canvas-detail.webp"
+      ],
+      "isNew": false,
+      "trending": false,
+      "dimensions": "۲۸ × ۳۳ × ۱۲ سانتی‌متر",
+      "createdAt": 13
+    },
+    {
+      "id": "lila-bucket",
+      "slug": "bucket",
+      "name": "کیف روزمره رُزی",
+      "category": "everyday",
+      "price": 1350000,
+      "material": "چرم مصنوعی",
+      "description": "کیف روزمره رُزی، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "pink",
+          "name": "صورتی",
+          "hex": "#DFA0B6",
+          "surface": "#F8E4EB",
+          "stock": 5
+        },
+        {
+          "id": "cream",
+          "name": "کرم",
+          "hex": "#D9CBB9",
+          "surface": "#F4EFE7",
+          "stock": 6
+        },
+        {
+          "id": "lilac",
+          "name": "یاسی",
+          "hex": "#B5A0CD",
+          "surface": "#F1E9FA",
+          "stock": 0
+        }
+      ],
+      "images": [
+        "/images/lila/bucket.webp",
+        "/images/lila/bucket-detail.webp"
+      ],
+      "isNew": false,
+      "trending": false,
+      "dimensions": "۲۵ × ۲۰ × ۱۰ سانتی‌متر",
+      "createdAt": 12
+    },
+    {
+      "id": "lila-daisy",
+      "slug": "daisy",
+      "name": "مینی‌بگ دیزی",
+      "category": "mini",
+      "price": 1490000,
+      "material": "چرم مصنوعی",
+      "description": "مینی‌بگ دیزی، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "cream",
+          "name": "کرم",
+          "hex": "#D9CBB9",
+          "surface": "#F4EFE7",
+          "stock": 5
+        },
+        {
+          "id": "pink",
+          "name": "صورتی",
+          "hex": "#DFA0B6",
+          "surface": "#F8E4EB",
+          "stock": 6
+        }
+      ],
+      "images": [
+        "/images/lila/daisy.webp",
+        "/images/lila/daisy-detail.webp"
+      ],
+      "isNew": false,
+      "trending": false,
+      "dimensions": "۱۸ × ۱۳ × ۷ سانتی‌متر",
+      "createdAt": 11
+    },
+    {
+      "id": "lila-puff",
+      "slug": "puff",
+      "name": "کیف دوشی پافی",
+      "category": "shoulder",
+      "price": 990000,
+      "originalPrice": 1250000,
+      "material": "چرم مصنوعی",
+      "description": "کیف دوشی پافی، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "lilac",
+          "name": "یاسی",
+          "hex": "#B5A0CD",
+          "surface": "#F1E9FA",
+          "stock": 5
+        },
+        {
+          "id": "pink",
+          "name": "صورتی",
+          "hex": "#DFA0B6",
+          "surface": "#F8E4EB",
+          "stock": 6
+        },
+        {
+          "id": "black",
+          "name": "مشکی",
+          "hex": "#343237",
+          "surface": "#EEECEE",
+          "stock": 7
+        }
+      ],
+      "images": [
+        "/images/lila/puff.webp",
+        "/images/lila/puff-detail.webp"
+      ],
+      "isNew": false,
+      "trending": false,
+      "dimensions": "۲۵ × ۲۰ × ۱۰ سانتی‌متر",
+      "createdAt": 10
+    },
+    {
+      "id": "lila-city",
+      "slug": "city",
+      "name": "کیف روزمره سیتی",
+      "category": "everyday",
+      "price": 1890000,
+      "material": "چرم مصنوعی",
+      "description": "کیف روزمره سیتی، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "black",
+          "name": "مشکی",
+          "hex": "#343237",
+          "surface": "#EEECEE",
+          "stock": 5
+        },
+        {
+          "id": "brown",
+          "name": "قهوه‌ای",
+          "hex": "#8E5F47",
+          "surface": "#F0E3DA",
+          "stock": 6
+        },
+        {
+          "id": "cream",
+          "name": "کرم",
+          "hex": "#D9CBB9",
+          "surface": "#F4EFE7",
+          "stock": 0
+        }
+      ],
+      "images": [
+        "/images/lila/city.webp",
+        "/images/lila/city-detail.webp"
+      ],
+      "isNew": false,
+      "trending": false,
+      "dimensions": "۲۵ × ۲۰ × ۱۰ سانتی‌متر",
+      "createdAt": 9
+    },
+    {
+      "id": "lila-suede",
+      "slug": "suede",
+      "name": "کیف دوشی موکا",
+      "category": "shoulder",
+      "price": 1590000,
+      "material": "جیر مصنوعی",
+      "description": "کیف دوشی موکا، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "brown",
+          "name": "قهوه‌ای",
+          "hex": "#8E5F47",
+          "surface": "#F0E3DA",
+          "stock": 5
+        },
+        {
+          "id": "cream",
+          "name": "کرم",
+          "hex": "#D9CBB9",
+          "surface": "#F4EFE7",
+          "stock": 6
+        }
+      ],
+      "images": [
+        "/images/lila/suede.webp",
+        "/images/lila/suede-detail.webp"
+      ],
+      "isNew": false,
+      "trending": false,
+      "dimensions": "۲۵ × ۲۰ × ۱۰ سانتی‌متر",
+      "createdAt": 8
+    },
+    {
+      "id": "lila-bloom",
+      "slug": "bloom",
+      "name": "کوله‌پشتی بلوم",
+      "category": "backpack",
+      "price": 1390000,
+      "material": "چرم مصنوعی",
+      "description": "کوله‌پشتی بلوم، یه همراه خوش‌استایل برای روزهایی که می‌خوای خودت باشی. طراحی سبک، فضای کاربردی و جزئیات ظریف، این کیف رو به انتخاب دوست‌داشتنی کمدت تبدیل می‌کنه.",
+      "colors": [
+        {
+          "id": "pink",
+          "name": "صورتی",
+          "hex": "#DFA0B6",
+          "surface": "#F8E4EB",
+          "stock": 0
+        },
+        {
+          "id": "lilac",
+          "name": "یاسی",
+          "hex": "#B5A0CD",
+          "surface": "#F1E9FA",
+          "stock": 0
+        },
+        {
+          "id": "cream",
+          "name": "کرم",
+          "hex": "#D9CBB9",
+          "surface": "#F4EFE7",
+          "stock": 0
+        }
+      ],
+      "images": [
+        "/images/lila/bloom.webp",
+        "/images/lila/bloom-detail.webp"
+      ],
+      "isNew": false,
+      "trending": false,
+      "dimensions": "۲۸ × ۳۳ × ۱۲ سانتی‌متر",
+      "createdAt": 7
+    }
+  ]
+}

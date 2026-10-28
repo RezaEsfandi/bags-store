@@ -130,6 +130,15 @@ class CartQuantityUpdateSerializer(serializers.Serializer):
     quantity = serializers.IntegerField(min_value=1)
 
 
+class CartMergeItemSerializer(serializers.Serializer):
+    variant_id = serializers.IntegerField(min_value=1)
+    quantity = serializers.IntegerField(min_value=1, max_value=2147483647)
+
+
+class CartMergeSerializer(serializers.Serializer):
+    items = CartMergeItemSerializer(many=True, max_length=1000)
+
+
 class ShippingMethodSerializer(serializers.ModelSerializer):
     def validate(self, attrs):
         def value(key, default=None):

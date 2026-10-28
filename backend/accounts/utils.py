@@ -1,6 +1,7 @@
 import requests
 from django.conf import settings
 import logging
+import sys
 
 logger = logging.getLogger(__name__)
 
@@ -9,13 +10,12 @@ def send_console_sms(mobile, message):
     """
     Console SMS provider for development - prints OTP to console
     """
-    print("\n" + "="*60)
-    print("📱 SMS SENT (Development Mode)")
-    print("="*60)
-    print(f"To: {mobile}")
-    print(f"Message: {message}")
-    print("="*60 + "\n")
-    logger.info(f"Development SMS sent to {mobile}: {message}")
+    output = f"\n{'=' * 60}\nSMS SENT (Development Mode)\nTo: {mobile}\nMessage: {message}\n{'=' * 60}\n"
+    # Redirected Windows consoles may use cp1252. A display encoding must
+    # never turn successful development OTP generation into a failed login.
+    encoding = getattr(sys.stdout, 'encoding', None) or 'utf-8'
+    print(output.encode(encoding, errors='backslashreplace').decode(encoding))
+    logger.info('Development SMS sent to %s', mobile)
     return True
 
 

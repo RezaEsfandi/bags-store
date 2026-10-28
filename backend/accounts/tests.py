@@ -3,6 +3,18 @@ from django.test import override_settings
 
 
 class DevelopmentOTPTest(TestCase):
+    @override_settings(DEBUG=True, SMS_PROVIDER='console')
+    def test_console_otp_handles_windows_legacy_output_encoding(self):
+        import io
+        from unittest.mock import patch
+        from accounts.utils import send_console_sms
+        buffer = io.BytesIO()
+        output = io.TextIOWrapper(buffer, encoding='cp1252')
+        with patch('sys.stdout', output):
+            self.assertTrue(send_console_sms('09120000004', 'کد تایید: 123456'))
+        output.flush()
+        self.assertIn(b'123456', buffer.getvalue())
+
     def test_subscriber_management_requires_staff_and_can_deactivate(self):
         from rest_framework.test import APIClient
         from django.contrib.auth import get_user_model
@@ -23,6 +35,21 @@ class DevelopmentOTPTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTrue(response.json()['demo_mode'])
         self.assertNotIn('api_key', response.json())
+
+    @override_settings(DEBUG=True, PAYMENT_PROVIDER='demo', SMS_PROVIDER='console')
+    def test_runtime_config_exposes_provider_and_local_readiness(self):
+        payload = self.client.get('/api/v1/auth/store-config/').json()
+        self.assertEqual(payload['sms_provider'], 'console')
+        self.assertEqual(payload['payment_provider'], 'demo')
+        self.assertTrue(payload['sms_ready'])
+        self.assertTrue(payload['payment_ready'])
+
+    @override_settings(DEBUG=False, PAYMENT_PROVIDER='zarinpal', SMS_PROVIDER='kavenegar',
+                       KAVENEGAR_API_KEY='', ZARINPAL_MERCHANT_ID='')
+    def test_runtime_config_identifies_missing_live_credentials(self):
+        payload = self.client.get('/api/v1/auth/store-config/').json()
+        self.assertFalse(payload['sms_ready'])
+        self.assertFalse(payload['payment_ready'])
 
     @override_settings(DEBUG=True, SMS_PROVIDER='console')
     def test_console_otp_can_be_used_for_local_login(self):

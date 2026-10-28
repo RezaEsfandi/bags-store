@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "brand": {
+    "name": "لیلا",
+    "tagline": "بیشتر از یک کیف، یک حال خوب",
+    "description": "کیف‌هایی برای خودِ خودت؛ انتخاب‌های کوچیک برای حال‌وهوای قشنگ هر روز.",
+    "logo": "",
+    "logo_alt": "LILA"
+  },
+  "contact": {"phone": "", "mobile": "", "email": "", "address": "", "hours": "", "instagram": "", "telegram": "", "whatsapp": ""},
+  "announcement": {"enabled": true, "text": "یه کیف جدید، یه حال خوب جدید ✨", "href": "/shop?collection=new"},
+  "navigation_auto_categories": true,
+  "service_navigation": [
+    {"label": "پیگیری سفارش", "href": "/orders", "enabled": true},
+    {"label": "راهنمای خرید", "href": "/about#shopping-guide", "enabled": true},
+    {"label": "داستان ما", "href": "/about", "enabled": true}
+  ],
+  "navigation": [
+    {"label": "همه کیف‌ها", "href": "/shop", "accent": false, "enabled": true},
+    {"label": "تازه‌رسیده‌ها", "href": "/shop?collection=new", "accent": false, "enabled": true},
+    {"label": "قیمت‌های شیرین", "href": "/shop?collection=sale", "accent": true, "enabled": true}
+  ],
+  "footer": {
+    "customer_title": "کنارت هستیم",
+    "about_title": "دنیای لیلا",
+    "story_label": "داستان ما",
+    "credit_text": "با عشق، برای خوش‌سلیقه‌ها",
+    "copyright": "تمامی حقوق برای لیلا محفوظ است.",
+    "description": "کیف‌هایی برای خودِ خودت؛ انتخاب‌های کوچیک برای حال‌وهوای قشنگ هر روز.",
+    "newsletter_title": "یه خبر خوب توی راهه",
+    "newsletter_text": "از کالکشن‌ها و رنگ‌های تازه زودتر باخبر شو.",
+    "customer_links": [
+      {"label": "راهنمای خرید", "href": "/about#shopping-guide"},
+      {"label": "ارسال و بازگشت", "href": "/about#delivery"},
+      {"label": "پیگیری سفارش", "href": "/orders"},
+      {"label": "لیست دلخواهت", "href": "/wishlist"},
+      {"label": "سبد خریدت", "href": "/cart"}
+    ],
+    "about_links": [
+      {"label": "همه کیف‌ها", "href": "/shop"},
+      {"label": "تازه‌رسیده‌ها", "href": "/shop?collection=new"},
+      {"label": "قیمت‌های شیرین", "href": "/shop?collection=sale"},
+      {"label": "داستان ما", "href": "/about"},
+      {"label": "تماس با ما", "href": "/contact"},
+      {"label": "حریم خصوصی", "href": "/privacy"}
+    ]
+  },
+  "home": {
+    "categories_title": "خرید بر اساس دسته‌بندی",
+    "categories_subtitle": "همراه روزهای خودت رو پیدا کن",
+    "benefits_title": "برای یک انتخاب آگاهانه",
+    "benefits_subtitle": "راهنمای خرید، ارسال و پیگیری سفارش",
+    "hero": {
+      "enabled": true,
+      "eyebrow": "یک همراه تازه، برای خودِ خودت",
+      "title": "کیف‌هایی برای\nهر حال‌وهوات",
+      "description": "کیف‌های ترند و خاص برای روزهای معمولی تا لحظه‌های ویژه، با طراحی‌های جذاب و رنگ‌های دوست‌داشتنی.",
+      "image": "/images/lila/hero.webp",
+      "primary_label": "دیدن کالکشن",
+      "primary_href": "/shop",
+      "secondary_label": "جدیدترین مدل‌ها",
+      "secondary_href": "/shop?collection=new"
+    },
+    "categories": [
+      {"title": "کیف دوشی", "subtitle": "همراه روزهای تو", "image": "/images/lila/lilac.webp", "href": "/category/shoulder", "enabled": true},
+      {"title": "کیف دستی", "subtitle": "جزئیات خوش‌استایل", "image": "/images/lila/ivory.webp", "href": "/category/handbag", "enabled": true},
+      {"title": "مینی‌بگ", "subtitle": "کوچیک و دوست‌داشتنی", "image": "/images/lila/heart.webp", "href": "/category/mini", "enabled": true},
+      {"title": "کیف مجلسی", "subtitle": "برای لحظه‌های ویژه", "image": "/images/lila/pearl.webp", "href": "/category/evening", "enabled": true},
+      {"title": "کیف روزمره", "subtitle": "برای هر روز تو", "image": "/images/lila/sand.webp", "href": "/category/everyday", "enabled": true},
+      {"title": "کوله‌پشتی", "subtitle": "همراه رفتن", "image": "/images/lila/backpack.webp", "href": "/category/backpack", "enabled": true}
+    ],
+    "best_sellers": {"enabled": true, "title": "ترندهای این روزا", "subtitle": "مدل‌های منتخب برای استایل‌های خاص", "link_label": "دیدن همه", "href": "/shop?collection=trending"},
+    "seasonal": {
+      "enabled": true,
+      "eyebrow": "رنگ، به وقتِ حال خوب",
+      "title": "یه کوچولو رنگ،\nکلی استایل!",
+      "description": "با کیف‌های رنگی، به روزهای معمولی‌ات حال خوب بده.",
+      "image": "/images/lila/look-pink.webp",
+      "cta_label": "دیدن کالکشن رنگی",
+      "cta_href": "/shop?color=pink"
+    },
+    "story": {
+      "enabled": true,
+      "eyebrow": "یکم الهام، کلی حس خوب",
+      "title": "استایلت رو بساز",
+      "description": "ترکیب کن، بدرخش، استایل خودت رو بساز.\nیه کیف برای هر نسخه از تو.",
+      "image": "/images/lila/look-everyday.webp",
+      "cta_label": "الهام بگیر",
+      "cta_href": "/shop"
+    },
+    "testimonials": {"enabled": false, "title": "دیدگاه خریداران", "subtitle": "تجربه‌های ثبت‌شده مشتریان"}
+  },
+  "benefits": [
+    {"title": "راهنمای ارسال", "description": "روش و هزینه ارسال را هنگام ثبت سفارش ببین", "icon": "truck", "enabled": true},
+    {"title": "شرایط بازگشت", "description": "شرایط منتشرشده فروشگاه را پیش از خرید بخوان", "icon": "refresh", "enabled": true},
+    {"title": "پیگیری سفارش", "description": "وضعیت سفارش را در حساب کاربری دنبال کن", "icon": "package", "enabled": true}
+  ],
+  "pages": {
+    "about": {
+      "enabled": true,
+      "title": "بیشتر از یک کیف،\nیک تکه از استایل تو.",
+      "eyebrow": "قصهٔ یه حال خوب",
+      "description": "لیلا برای انتخاب‌های کوچیکی‌ست که روزت رو قشنگ‌تر می‌کنن؛ کیف‌هایی خوش‌رنگ، کاربردی و دوست‌داشتنی، برای هر نسخه از خودت.",
+      "image": "/images/lila/hero.webp",
+      "sections": [
+        {"title": "راهنمای خرید", "body": "مدل دلخواهت رو پیدا کن، رنگ و تعداد رو انتخاب کن و به سبد اضافه کن. با ورود به حساب کاربری، سبد خرید و علاقه‌مندی‌هایت در حساب تو ذخیره می‌شوند. نشانی و روش ارسال را در مرحله ثبت سفارش انتخاب کن؛ مبلغ نهایی و وضعیت سفارش در حساب کاربری قابل مشاهده است."}
+      ],
+      "cta_label": "دیدن کالکشن",
+      "cta_href": "/shop"
+    },
+    "privacy": {
+      "enabled": true,
+      "title": "حریم خصوصی",
+      "eyebrow": "اطلاعات حساب تو",
+      "description": "اطلاعات مورد استفاده برای حساب کاربری و سفارش‌ها.",
+      "image": "",
+      "sections": [
+        {"title": "حساب و سفارش", "body": "شماره همراه برای ورود به حساب استفاده می‌شود. نشانی تحویل، اقلام سفارش و وضعیت پرداخت برای ثبت و پیگیری سفارش در فروشگاه نگهداری می‌شوند."},
+        {"title": "خبرنامه", "body": "عضویت در خبرنامه اختیاری است. ایمیل واردشده برای ثبت درخواست عضویت استفاده می‌شود."}
+      ],
+      "cta_label": "تماس با فروشگاه",
+      "cta_href": "/contact"
+    },
+    "returns": {
+      "enabled": true,
+      "title": "بازگشت و تعویض کالا",
+      "eyebrow": "قبل از انتخابت",
+      "description": "شرایط بازگشت و تعویض کالا هنوز از سوی فروشگاه منتشر نشده است. پیش از خرید، شرایط مربوط به کالای انتخابی را از فروشگاه بپرسید.",
+      "image": "",
+      "sections": [],
+      "cta_label": "پرسش از فروشگاه",
+      "cta_href": "/contact"
+    },
+    "shipping": {
+      "enabled": true,
+      "title": "ارسال سفارش",
+      "eyebrow": "شفاف و روشن",
+      "description": "روش‌های فعال ارسال، هزینه و زمان تخمینی تحویل در مرحله ثبت سفارش نمایش داده می‌شوند. محدوده ارسال و شرایط تکمیلی را پیش از خرید از فروشگاه بپرسید.",
+      "image": "",
+      "sections": [],
+      "cta_label": "پیگیری سفارش‌ها",
+      "cta_href": "/orders"
+    },
+    "contact": {
+      "title": "تماس با لیلا",
+      "eyebrow": "کنارت هستیم",
+      "description": "پرسش یا پیشنهادت را برای فروشگاه بفرست.",
+      "image": "",
+      "form_title": "برای ما پیام بگذار",
+      "form_description": "پیامت در پنل فروشگاه ثبت می‌شود. برای دریافت پاسخ، اطلاعات تماس خود را وارد کن."
+    },
+    "faq": {
+      "title": "سؤال‌های تو",
+      "eyebrow": "راهنمای خرید",
+      "description": "چند نکته برای انتخاب و پیگیری سفارش.",
+      "items": [
+        {"question": "چطور سفارش ثبت کنم؟", "answer": "محصول و رنگ را انتخاب کن، وارد حساب کاربری شو و پس از انتخاب نشانی و روش ارسال، سفارش را ثبت کن."},
+        {"question": "از کجا سفارشم را دنبال کنم؟", "answer": "وضعیت سفارش و اطلاعات ارسال در بخش سفارش‌های حساب کاربری نمایش داده می‌شود."}
+      ],
+      "cta_title": "پاسخ پرسشت رو پیدا نکردی؟",
+      "cta_description": "برای فروشگاه پیام بگذار.",
+      "cta_label": "تماس با فروشگاه",
+      "cta_href": "/contact"
+    }
+  },
+  "seo": {"title": "لیلا | کیف‌هایی برای هر حال‌وهوات", "description": "کیف‌های لیلا؛ مدل‌ها، رنگ‌ها و جزئیات را ببین و همراه روزهای خودت را انتخاب کن."}
+}

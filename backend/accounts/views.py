@@ -134,8 +134,18 @@ class StoreConfigView(APIView):
         from orders.models import ShippingMethod
         thresholds = list(ShippingMethod.objects.filter(is_active=True, free_shipping_threshold__isnull=False)
                           .values_list('free_shipping_threshold', flat=True))
+        sms_required = {'kavenegar': ('KAVENEGAR_API_KEY',),
+                        'ghasedak': ('GHASEDAK_API_KEY', 'GHASEDAK_LINE_NUMBER'),
+                        'custom': ('SMS_API_URL', 'SMS_API_KEY')}.get(settings.SMS_PROVIDER)
+        sms_ready = (settings.DEBUG if settings.SMS_PROVIDER == 'console' else
+                     bool(sms_required and all(getattr(settings, key, '') for key in sms_required)))
+        payment_ready = (settings.DEBUG if settings.PAYMENT_PROVIDER == 'demo' else
+                         settings.PAYMENT_PROVIDER == 'zarinpal' and bool(settings.ZARINPAL_MERCHANT_ID))
         return Response({'project_id': settings.STORE_PROFILE['id'],
                          'demo_mode': settings.DEBUG and settings.PAYMENT_PROVIDER == 'demo',
+                         'sms_provider': settings.SMS_PROVIDER, 'sms_ready': sms_ready,
+                         'payment_provider': settings.PAYMENT_PROVIDER, 'payment_ready': payment_ready,
+                         'payment_sandbox': settings.PAYMENT_PROVIDER == 'zarinpal' and settings.ZARINPAL_SANDBOX,
                          'free_shipping_from': min(thresholds) if thresholds else None})
 
 

@@ -12,7 +12,7 @@ from products.models import Product, ProductVariant
 from .services import cancel_pending_order
 from .serializers import (
     OrderListSerializer, OrderDetailSerializer,
-    CreateOrderSerializer, CartSerializer, CartItemSerializer,
+    CreateOrderSerializer, CartSerializer, CartItemSerializer, CartMergeSerializer,
     CouponSerializer, ShippingMethodSerializer
 )
 from accounts.models import Address
@@ -20,6 +20,7 @@ from django.contrib.auth import get_user_model
 from datetime import timedelta
 import random
 import string
+import re
 
 
 def generate_order_number():
@@ -42,8 +43,19 @@ class OrderViewSet(viewsets.ReadOnlyModelViewSet):
         return OrderListSerializer
     
     @action(detail=False, methods=['post'])
+    @transaction.atomic
     def create_order(self, request):
         """Create an order and reserve inventory atomically."""
+        idempotency_key = request.headers.get('Idempotency-Key')
+        if idempotency_key is not None and not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._:-]{0,127}', idempotency_key):
+            return Response({'error': 'Idempotency-Key must be 1-128 ASCII letters, digits, dots, colons, underscores or hyphens.'}, status=400)
+        # Serializes concurrent checkout/merge requests before inspecting cart or
+        # reservations, including the first order for a new idempotency key.
+        get_user_model().objects.select_for_update().get(pk=request.user.pk)
+        if idempotency_key is not None:
+            previous = Order.objects.filter(user=request.user, idempotency_key=idempotency_key).first()
+            if previous:
+                return Response(OrderDetailSerializer(previous, context={'request': request}).data)
         serializer = CreateOrderSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
@@ -163,6 +175,7 @@ class OrderViewSet(viewsets.ReadOnlyModelViewSet):
 
                 order = Order.objects.create(
                     user=request.user,
+                    idempotency_key=idempotency_key,
                     order_number=generate_order_number(),
                     status='pending',
                     shipping_full_name=address.full_name,
@@ -287,6 +300,50 @@ class CartViewSet(viewsets.ViewSet):
     Manage shopping cart
     """
     permission_classes = [permissions.IsAuthenticated]
+
+    @action(detail=False, methods=['post'])
+    @transaction.atomic
+    def merge(self, request):
+        """Merge a guest snapshot once, without summing repeated submissions."""
+        payload = CartMergeSerializer(data=request.data)
+        payload.is_valid(raise_exception=True)
+        # A user row exists even before their first cart, so concurrent first
+        # merges cannot create separate carts. Checkout uses the same lock order.
+        get_user_model().objects.select_for_update().get(pk=request.user.pk)
+        cart, _ = Cart.objects.get_or_create(user=request.user)
+        cart = Cart.objects.select_for_update().get(pk=cart.pk)
+        requested = {}
+        for item in payload.validated_data['items']:
+            variant_id = item['variant_id']
+            requested[variant_id] = max(requested.get(variant_id, 0), item['quantity'])
+        variants = {v.pk: v for v in ProductVariant.objects.select_for_update(of=('self',))
+                    .select_related('product__category', 'product__brand', 'size', 'color')
+                    .filter(pk__in=sorted(requested)).order_by('pk')}
+        existing = {item.variant_id: item for item in cart.items.all()}
+        warnings = []
+        for variant_id, quantity in requested.items():
+            variant, item = variants.get(variant_id), existing.get(variant_id)
+            current = item.quantity if item else 0
+            if not variant or not variant.is_purchasable:
+                warnings.append({'variant_id': variant_id, 'code': 'unavailable',
+                                 'requested_quantity': quantity, 'quantity': current})
+                continue
+            desired = max(current, quantity)
+            # Preserve existing selections if stock fell after they were added;
+            # checkout will revalidate them. Only newly merged units are clamped.
+            merged = max(current, min(desired, variant.available_stock))
+            if desired > variant.available_stock:
+                warnings.append({'variant_id': variant_id, 'code': 'stock_limited',
+                                 'requested_quantity': quantity, 'quantity': merged})
+            if merged > current:
+                if item:
+                    item.quantity = merged
+                    item.save(update_fields=['quantity', 'updated_at'])
+                else:
+                    CartItem.objects.create(cart=cart, variant=variant, quantity=merged)
+        result = CartSerializer(cart, context={'request': request}).data
+        result['merge_warnings'] = warnings
+        return Response(result)
     
     def list(self, request):
         """Get user's cart"""

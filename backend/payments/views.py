@@ -164,6 +164,10 @@ class PaymentViewSet(viewsets.ReadOnlyModelViewSet):
             success, ref_id, tracking_code, error = verify_zarinpal_payment(
                 amount=payment.amount, authority=authority,
             )
+            if not success and error == 'Payment gateway connection error':
+                # A timeout cannot establish whether the bank accepted payment.
+                # Keep the authority pending so retry verifies the same charge.
+                return Response({'error': error, 'retryable': True}, status=503)
 
         with transaction.atomic():
             payment = Payment.objects.select_for_update().select_related('order').get(pk=payment.pk)

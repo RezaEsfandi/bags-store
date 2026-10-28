@@ -13,7 +13,8 @@ from products.models import Category, Color, Product, ProductVariant, Size
 User = get_user_model()
 
 
-@override_settings(DEBUG=True, PAYMENT_PROVIDER='demo', SMS_PROVIDER='console')
+@override_settings(DEBUG=True, PAYMENT_PROVIDER='demo', SMS_PROVIDER='console',
+                   CORS_ALLOWED_ORIGINS=['http://localhost:3000'])
 class DemoPaymentTest(TestCase):
     def setUp(self):
         PaymentStockFinalizationTest.setUp(self)
@@ -76,8 +77,18 @@ class DemoPaymentTest(TestCase):
 
 # Gateway calls are mocked below; never inherit credentials from a local .env.
 @override_settings(PAYMENT_PROVIDER='zarinpal', SMS_PROVIDER='console',
+                   CORS_ALLOWED_ORIGINS=['http://localhost:3000'],
                    ZARINPAL_MERCHANT_ID='00000000-0000-4000-8000-000000000001')
 class PaymentStockFinalizationTest(TestCase):
+    @patch('payments.views.verify_zarinpal_payment', return_value=(False, None, None, 'Payment gateway connection error'))
+    def test_verification_timeout_preserves_pending_payment_for_safe_retry(self, verify):
+        response = self.client.post('/api/v1/payments/verify/', {'authority': self.payment.authority})
+        self.assertEqual(response.status_code, 503)
+        self.payment.refresh_from_db()
+        self.variant.refresh_from_db()
+        self.assertEqual(self.payment.status, 'pending')
+        self.assertEqual(self.variant.reserved_stock, 2)
+
     @patch('payments.views.send_order_notification_to_owner')
     @patch('payments.views.verify_zarinpal_payment', return_value=(True, 'REF-TWO', '', None))
     def test_sales_count_sums_multiple_variants_of_one_product(self, verify_mock, notify_mock):

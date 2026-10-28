@@ -169,6 +169,7 @@ class ProductVariantSerializer(serializers.ModelSerializer):
 
 
 class ProductListSerializer(serializers.ModelSerializer):
+    variants = serializers.SerializerMethodField()
     old_price = serializers.SerializerMethodField()
     discount = serializers.SerializerMethodField()
     category = CategorySerializer(read_only=True)
@@ -191,7 +192,7 @@ class ProductListSerializer(serializers.ModelSerializer):
             'meta_title', 'meta_description',
             'default_variant_id', 'stock', 'price', 'old_price', 'discount',
             'is_featured', 'is_active', 'total_stock', 'variants_count',
-            'views_count', 'sales_count', 'created_at'
+            'views_count', 'sales_count', 'created_at', 'variants', 'specifications'
         ]
     
     def get_primary_image(self, obj):
@@ -199,6 +200,9 @@ class ProductListSerializer(serializers.ModelSerializer):
         if image:
             return ProductImageSerializer(image, context=self.context).data
         return None
+
+    def get_variants(self, obj):
+        return ProductVariantSerializer(self._active_variants(obj), many=True, context=self.context).data
     
     def get_min_price(self, obj):
         return self.get_price(obj)
@@ -272,7 +276,7 @@ class ProductDetailSerializer(serializers.ModelSerializer):
     category = CategorySerializer(read_only=True)
     brand = BrandSerializer(read_only=True)
     images = ProductImageSerializer(many=True, read_only=True)
-    variants = ProductVariantSerializer(many=True, read_only=True)
+    variants = serializers.SerializerMethodField()
     available_sizes = serializers.SerializerMethodField()
     available_colors = serializers.SerializerMethodField()
     
@@ -293,6 +297,13 @@ class ProductDetailSerializer(serializers.ModelSerializer):
             variants__pk__in=public_variants().filter(product=obj).values('pk'),
         ).distinct()
         return SizeSerializer(sizes, many=True).data
+
+    def get_variants(self, obj):
+        # Keep this safe when used without the public view's filtered prefetch.
+        request = self.context.get('request')
+        admin = request and '/admin/' in request.path and request.user.is_staff
+        variants = [v for v in obj.variants.all() if admin or v.is_purchasable]
+        return ProductVariantSerializer(variants, many=True, context=self.context).data
     
     def get_available_colors(self, obj):
         from .queries import public_variants

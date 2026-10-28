@@ -23,6 +23,7 @@ class Order(models.Model):
         verbose_name=_('user')
     )
     order_number = models.CharField(_('order number'), max_length=50, unique=True)
+    idempotency_key = models.CharField(max_length=128, null=True, blank=True, editable=False)
     status = models.CharField(_('status'), max_length=20, choices=STATUS_CHOICES, default='pending')
     
     # Shipping info
@@ -97,6 +98,7 @@ class Order(models.Model):
         verbose_name_plural = _('orders')
         db_table = 'orders'
         ordering = ['-created_at']
+        constraints = [models.UniqueConstraint(fields=['user', 'idempotency_key'], name='unique_user_order_idempotency')]
         indexes = [
             models.Index(fields=['user', '-created_at']),
             models.Index(fields=['order_number']),

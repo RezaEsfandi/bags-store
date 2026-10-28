@@ -27,7 +27,9 @@ def initiate_zarinpal_payment(amount, description, mobile, callback_url):
     
     data = {
         'merchant_id': merchant_id,
-        'amount': int(amount),
+        # Prices and persisted order/payment amounts use toman. ZarinPal's
+        # default v4 API unit is rial; convert only at the gateway boundary.
+        'amount': int(amount) * 10,
         'description': description,
         'callback_url': callback_url,
         'metadata': {
@@ -39,12 +41,16 @@ def initiate_zarinpal_payment(amount, description, mobile, callback_url):
         response = requests.post(ZARINPAL_REQUEST_URL, json=data, timeout=10)
         response_data = response.json()
         
-        if response_data.get('data', {}).get('code') == 100:
-            authority = response_data['data']['authority']
+        payment_data = response_data.get('data') or {}
+        if isinstance(payment_data, dict) and payment_data.get('code') == 100:
+            authority = payment_data['authority']
             return True, authority, None
         else:
-            error_code = response_data.get('errors', {}).get('code', 'Unknown')
-            error_message = response_data.get('errors', {}).get('message', 'Payment initiation failed')
+            errors = response_data.get('errors') or {}
+            if isinstance(errors, list):
+                errors = errors[0] if errors and isinstance(errors[0], dict) else {}
+            error_code = errors.get('code', 'Unknown')
+            error_message = errors.get('message', 'Payment initiation failed')
             logger.error(f"ZarinPal error: {error_code} - {error_message}")
             return False, None, error_message
     
@@ -62,7 +68,7 @@ def verify_zarinpal_payment(amount, authority):
     
     data = {
         'merchant_id': merchant_id,
-        'amount': int(amount),
+        'amount': int(amount) * 10,
         'authority': authority
     }
     
@@ -70,9 +76,12 @@ def verify_zarinpal_payment(amount, authority):
         response = requests.post(ZARINPAL_VERIFY_URL, json=data, timeout=10)
         response_data = response.json()
         
-        if response_data.get('data', {}).get('code') == 100:
-            ref_id = response_data['data'].get('ref_id', '')
-            card_pan = response_data['data'].get('card_pan', '')
+        payment_data = response_data.get('data') or {}
+        if not isinstance(payment_data, dict):
+            payment_data = {}
+        if payment_data.get('code') in (100, 101):
+            ref_id = payment_data.get('ref_id', '')
+            card_pan = payment_data.get('card_pan', '')
             return True, str(ref_id), card_pan, None
         else:
             # Handle errors - can be dict or list
@@ -84,7 +93,7 @@ def verify_zarinpal_payment(amount, authority):
                 error_code = errors[0].get('code', 'Unknown') if isinstance(errors[0], dict) else 'Unknown'
                 error_message = errors[0].get('message', 'Payment verification failed') if isinstance(errors[0], dict) else 'Payment verification failed'
             else:
-                error_code = response_data.get('data', {}).get('code', 'Unknown')
+                error_code = payment_data.get('code', 'Unknown')
                 error_message = 'Payment verification failed'
             
             logger.error(f"ZarinPal verification error: {error_code} - {error_message}")
