@@ -39,9 +39,13 @@ class CategorySerializer(serializers.ModelSerializer):
         ]
     
     def get_children(self, obj):
-        if obj.children.exists():
-            return CategorySerializer(obj.children.filter(is_active=True), many=True).data
-        return []
+        # Repeated cards often share a category. Cache only within this response.
+        cache = self.context.setdefault('_category_children', {})
+        if obj.pk not in cache:
+            cache[obj.pk] = CategorySerializer(
+                obj.children.filter(is_active=True), many=True, context=self.context,
+            ).data
+        return cache[obj.pk]
 
 
 class AdminCategorySerializer(TaxonomyWriteMixin, serializers.ModelSerializer):
@@ -196,7 +200,8 @@ class ProductListSerializer(serializers.ModelSerializer):
         ]
     
     def get_primary_image(self, obj):
-        image = obj.images.filter(is_primary=True).first() or obj.images.first()
+        images = list(obj.images.all())
+        image = next((image for image in images if image.is_primary), images[0] if images else None)
         if image:
             return ProductImageSerializer(image, context=self.context).data
         return None
