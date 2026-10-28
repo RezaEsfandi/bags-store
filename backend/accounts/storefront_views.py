@@ -1,3 +1,4 @@
+from core.permissions import ContentPermission
 import io
 import uuid
 import warnings
@@ -27,7 +28,7 @@ class StorefrontContentView(APIView):
 
 
 class AdminStorefrontContentView(APIView):
-    permission_classes = [permissions.IsAdminUser]
+    permission_classes = [ContentPermission]
 
     def get(self, request):
         return Response(published_content())
@@ -40,7 +41,7 @@ class AdminStorefrontContentView(APIView):
 
 
 class AdminStorefrontAssetView(APIView):
-    permission_classes = [permissions.IsAdminUser]
+    permission_classes = [ContentPermission]
     parser_classes = [MultiPartParser, FormParser]
 
     def post(self, request):

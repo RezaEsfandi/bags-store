@@ -1,3 +1,4 @@
+from core.permissions import ContentPermission
 from rest_framework import viewsets, status, permissions, serializers
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -174,7 +175,7 @@ class ReviewViewSet(viewsets.ModelViewSet):
 class AdminReviewViewSet(viewsets.ModelViewSet):
     queryset = Review.objects.select_related('user', 'product').prefetch_related('images')
     serializer_class = ReviewSerializer
-    permission_classes = [permissions.IsAdminUser]
+    permission_classes = [ContentPermission]
     http_method_names = ['get', 'post', 'patch', 'delete', 'head', 'options']
 
     @action(detail=True, methods=['post'])

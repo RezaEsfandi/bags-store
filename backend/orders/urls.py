@@ -1,8 +1,10 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from . import views
+from .return_views import CustomerReturnView, AdminReturnViewSet
 
 router = DefaultRouter()
+router.register('admin/returns', AdminReturnViewSet, basename='admin-return')
 router.register('orders', views.OrderViewSet, basename='order')
 router.register('admin/orders', views.AdminOrderViewSet, basename='admin-order')
 router.register('cart', views.CartViewSet, basename='cart')
@@ -14,5 +16,6 @@ router.register('admin/shipping-methods', views.AdminShippingMethodViewSet, base
 app_name = 'orders'
 
 urlpatterns = [
+    path('orders/<int:pk>/return-request/', CustomerReturnView.as_view(), name='return-request'),
     path('', include(router.urls)),
 ]

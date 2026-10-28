@@ -1,3 +1,4 @@
+from core.permissions import OrdersPermission, OwnerPermission
 from rest_framework import viewsets, status, permissions, mixins
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -484,7 +485,7 @@ class AdminOrderViewSet(mixins.UpdateModelMixin, viewsets.ReadOnlyModelViewSet):
     Admin ViewSet for managing all orders
     """
     queryset = Order.objects.all().select_related('user').prefetch_related('items__variant__product', 'payments')
-    permission_classes = [permissions.IsAdminUser]
+    permission_classes = [OrdersPermission]
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
     filterset_fields = ['status', 'user']
     search_fields = ['order_number', 'user__full_name', 'user__mobile', 'shipping_full_name']
@@ -512,7 +513,7 @@ class AdminOrderViewSet(mixins.UpdateModelMixin, viewsets.ReadOnlyModelViewSet):
         serializer = self.get_serializer(queryset, many=True)
         return Response(serializer.data)
     
-    @action(detail=False, methods=['get'])
+    @action(detail=False, methods=['get'], permission_classes=[OwnerPermission])
     def dashboard(self, request):
         """Return real admin dashboard metrics."""
         User = get_user_model()
@@ -572,7 +573,7 @@ class AdminOrderViewSet(mixins.UpdateModelMixin, viewsets.ReadOnlyModelViewSet):
             ],
         })
 
-    @action(detail=False, methods=['get'])
+    @action(detail=False, methods=['get'], permission_classes=[OwnerPermission])
     def sales_chart(self, request):
         """Return daily paid sales for the requested recent period."""
         try:
@@ -626,6 +627,9 @@ class AdminOrderViewSet(mixins.UpdateModelMixin, viewsets.ReadOnlyModelViewSet):
             'processing': {'shipped'},
             'shipped': {'delivered'},
         }
+        from .models import ReturnRequest
+        if ReturnRequest.objects.filter(order=order, status__in=['approved', 'received', 'refunded']).exists():
+            return Response({'error': 'Fulfillment is blocked by the approved return workflow.'}, status=409)
         if new_status not in allowed_transitions.get(order.status, set()):
             return Response(
                 {'error': 'This status transition must go through the payment/refund workflow'},
@@ -706,7 +710,7 @@ class ShippingMethodViewSet(viewsets.ReadOnlyModelViewSet):
 class AdminCouponViewSet(viewsets.ModelViewSet):
     queryset = Coupon.objects.all()
     serializer_class = CouponSerializer
-    permission_classes = [permissions.IsAdminUser]
+    permission_classes = [OrdersPermission]
     filter_backends = [filters.SearchFilter, filters.OrderingFilter]
     search_fields = ['code', 'description']
     ordering_fields = ['created_at', 'valid_until', 'usage_count']
@@ -716,5 +720,5 @@ class AdminCouponViewSet(viewsets.ModelViewSet):
 class AdminShippingMethodViewSet(viewsets.ModelViewSet):
     queryset = ShippingMethod.objects.all()
     serializer_class = ShippingMethodSerializer
-    permission_classes = [permissions.IsAdminUser]
+    permission_classes = [OrdersPermission]
     ordering = ['display_order', 'base_cost']

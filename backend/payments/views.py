@@ -170,8 +170,8 @@ class PaymentViewSet(viewsets.ReadOnlyModelViewSet):
                 return Response({'error': error, 'retryable': True}, status=503)
 
         with transaction.atomic():
-            payment = Payment.objects.select_for_update().select_related('order').get(pk=payment.pk)
             order = Order.objects.select_for_update().get(pk=payment.order_id)
+            payment = Payment.objects.select_for_update().get(pk=payment.pk)
 
             if payment.status == 'success':
                 return Response({
@@ -181,6 +181,9 @@ class PaymentViewSet(viewsets.ReadOnlyModelViewSet):
                     'order_id': order.id,
                     'amount': int(payment.amount),
                 })
+
+            if payment.status != 'pending':
+                return Response({'error': 'Payment already processed'}, status=status.HTTP_400_BAD_REQUEST)
 
             if not success:
                 payment.status = 'failed'

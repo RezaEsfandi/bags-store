@@ -15,7 +15,7 @@ from .storefront import DEFAULT_CONTENT
 class StorefrontContentTests(TestCase):
     def setUp(self):
         self.client = APIClient()
-        self.admin = get_user_model().objects.create_user('09121001001', is_staff=True)
+        self.admin = get_user_model().objects.create_superuser('09121001001')
         self.customer = get_user_model().objects.create_user('09121001002')
         self.public_url = '/api/v1/auth/storefront/'
         self.admin_url = '/api/v1/auth/admin/storefront/'

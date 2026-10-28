@@ -1,3 +1,4 @@
+from core.permissions import OrdersPermission, ContentPermission, OwnerPermission, admin_identity as admin_user_identity
 from rest_framework import status, generics, permissions, filters
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
@@ -74,12 +75,7 @@ class AdminLoginView(APIView):
         return Response({
             'access_token': str(refresh.access_token),
             'refresh_token': str(refresh),
-            'user': {
-                'id': user.id,
-                'name': user.full_name or user.mobile,
-                'email': user.email,
-                'role': 'admin' if user.is_superuser else 'staff',
-            }
+            'user': admin_user_identity(user),
         })
 
 class SendOTPView(APIView):
@@ -262,7 +258,7 @@ class ContactMessageCreateView(generics.CreateAPIView):
 
 class AdminCustomerListView(generics.ListAPIView):
     serializer_class = AdminCustomerSerializer
-    permission_classes = [permissions.IsAdminUser]
+    permission_classes = [OrdersPermission]
     filter_backends = [filters.SearchFilter, filters.OrderingFilter]
     search_fields = ['mobile', 'full_name', 'email']
     ordering_fields = ['created_at', 'full_name', 'mobile']
@@ -287,7 +283,7 @@ class AdminCustomerListView(generics.ListAPIView):
 
 class AdminCustomerDetailView(generics.RetrieveUpdateAPIView):
     serializer_class = AdminCustomerSerializer
-    permission_classes = [permissions.IsAdminUser]
+    permission_classes = [OrdersPermission]
     http_method_names = ['get', 'patch', 'head', 'options']
 
     def get_queryset(self):
@@ -310,7 +306,7 @@ class AdminCustomerDetailView(generics.RetrieveUpdateAPIView):
 class AdminContactMessageListView(generics.ListAPIView):
     queryset = ContactMessage.objects.all()
     serializer_class = AdminContactMessageSerializer
-    permission_classes = [permissions.IsAdminUser]
+    permission_classes = [ContentPermission]
     filter_backends = [filters.SearchFilter, filters.OrderingFilter]
     search_fields = ['name', 'email', 'mobile', 'subject', 'message']
     ordering_fields = ['created_at', 'is_read']
@@ -321,7 +317,7 @@ class AdminSubscriberListView(generics.ListAPIView):
     from .serializers import AdminNewsletterSubscriberSerializer
     queryset = NewsletterSubscriber.objects.all()
     serializer_class = AdminNewsletterSubscriberSerializer
-    permission_classes = [permissions.IsAdminUser]
+    permission_classes = [ContentPermission]
     filter_backends = [filters.SearchFilter]
     search_fields = ['email']
 
@@ -330,27 +326,27 @@ class AdminSubscriberDetailView(generics.RetrieveUpdateAPIView):
     from .serializers import AdminNewsletterSubscriberSerializer
     queryset = NewsletterSubscriber.objects.all()
     serializer_class = AdminNewsletterSubscriberSerializer
-    permission_classes = [permissions.IsAdminUser]
+    permission_classes = [ContentPermission]
     http_method_names = ['get', 'patch', 'head', 'options']
 
 
 class AdminContactMessageDetailView(generics.RetrieveUpdateAPIView):
     queryset = ContactMessage.objects.all()
     serializer_class = AdminContactMessageSerializer
-    permission_classes = [permissions.IsAdminUser]
+    permission_classes = [ContentPermission]
     http_method_names = ['get', 'patch', 'head', 'options']
 
 
 class AdminSiteSettingListCreateView(generics.ListCreateAPIView):
     queryset = SiteSetting.objects.exclude(key='storefront_content')
     serializer_class = SiteSettingSerializer
-    permission_classes = [permissions.IsAdminUser]
+    permission_classes = [OwnerPermission]
 
 
 class AdminSiteSettingDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = SiteSetting.objects.all()
     serializer_class = SiteSettingSerializer
-    permission_classes = [permissions.IsAdminUser]
+    permission_classes = [OwnerPermission]
 
     def get_object(self):
         instance = super().get_object()
@@ -361,7 +357,7 @@ class AdminSiteSettingDetailView(generics.RetrieveUpdateDestroyAPIView):
 
 
 class AdminLogTailView(APIView):
-    permission_classes = [permissions.IsAdminUser]
+    permission_classes = [OwnerPermission]
 
     def get(self, request):
         try:

@@ -194,6 +194,8 @@ class CatalogAvailabilityTests(TestCase):
         self.variant.refresh_from_db()
         self.assertEqual(self.variant.reserved_stock, 1)
         self.assertTrue(OrderItem.objects.filter(variant=self.variant).exists())
+        from django.contrib.auth.models import Group
+        self.user.groups.add(Group.objects.get_or_create(name='inventory')[0])
         self.user.is_staff = True
         self.user.save()
         detail = self.client.get(f'/api/v1/admin/products/{self.product.pk}/')

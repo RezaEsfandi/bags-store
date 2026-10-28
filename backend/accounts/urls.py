@@ -1,3 +1,4 @@
+from .staff_views import StaffListCreateView, StaffDetailView, AdminMeView
 from django.urls import path
 from . import views
 from .storefront_views import StorefrontContentView, AdminStorefrontContentView, AdminStorefrontAssetView
@@ -5,6 +6,9 @@ from .storefront_views import StorefrontContentView, AdminStorefrontContentView,
 app_name = 'accounts'
 
 urlpatterns = [
+    path('admin/staff/', StaffListCreateView.as_view()),
+    path('admin/staff/<int:pk>/', StaffDetailView.as_view()),
+    path('admin/me/', AdminMeView.as_view()),
     path('storefront/', StorefrontContentView.as_view(), name='storefront'),
     path('admin/storefront/', AdminStorefrontContentView.as_view(), name='admin-storefront'),
     path('admin/storefront/assets/', AdminStorefrontAssetView.as_view(), name='admin-storefront-assets'),

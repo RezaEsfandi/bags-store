@@ -80,6 +80,36 @@ class DemoPaymentTest(TestCase):
                    CORS_ALLOWED_ORIGINS=['http://localhost:3000'],
                    ZARINPAL_MERCHANT_ID='00000000-0000-4000-8000-000000000001')
 class PaymentStockFinalizationTest(TestCase):
+    @patch('payments.views.verify_zarinpal_payment', return_value=(True, 'REF', '', None))
+    def test_verification_acquires_order_before_payment_to_match_refund_lock_order(self, verify):
+        from django.db import connection
+        from django.test.utils import CaptureQueriesContext
+        with CaptureQueriesContext(connection) as queries:
+            response = self.client.post('/api/v1/payments/verify/', {'authority': self.payment.authority})
+        self.assertEqual(response.status_code, 200)
+        inside_atomic = False
+        first_locked_select = None
+        for entry in queries:
+            sql = entry['sql']
+            if sql.startswith('SAVEPOINT'):
+                inside_atomic = True
+            elif inside_atomic and sql.startswith('SELECT'):
+                first_locked_select = sql
+                break
+        self.assertIsNotNone(first_locked_select)
+        self.assertIn('FROM "orders"', first_locked_select)
+
+    def test_delayed_verification_cannot_overwrite_a_refunded_payment(self):
+        def gateway_result(**kwargs):
+            Payment.objects.filter(pk=self.payment.pk).update(status='refunded')
+            Order.objects.filter(pk=self.order.pk).update(status='refunded')
+            return False, None, None, 'Already settled elsewhere'
+        with patch('payments.views.verify_zarinpal_payment', side_effect=gateway_result):
+            response = self.client.post('/api/v1/payments/verify/', {'authority': self.payment.authority})
+        self.assertEqual(response.status_code, 400)
+        self.payment.refresh_from_db()
+        self.assertEqual(self.payment.status, 'refunded')
+
     @patch('payments.views.verify_zarinpal_payment', return_value=(False, None, None, 'Payment gateway connection error'))
     def test_verification_timeout_preserves_pending_payment_for_safe_retry(self, verify):
         response = self.client.post('/api/v1/payments/verify/', {'authority': self.payment.authority})

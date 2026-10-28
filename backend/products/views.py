@@ -1,7 +1,8 @@
+from core.permissions import InventoryPermission
 from rest_framework import viewsets, filters, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnly, IsAdminUser
+from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnly
 from django_filters.rest_framework import DjangoFilterBackend
 from django.db.models import Count, Max, Min, Q, Sum, Prefetch
 from .models import (
@@ -37,7 +38,7 @@ class AdminCategoryViewSet(ProtectedDeleteMixin, viewsets.ModelViewSet):
     """Admin CRUD for the complete category tree."""
     queryset = Category.objects.all().select_related('parent')
     serializer_class = AdminCategorySerializer
-    permission_classes = [IsAdminUser]
+    permission_classes = [InventoryPermission]
     filter_backends = [filters.SearchFilter, filters.OrderingFilter]
     search_fields = ['name', 'description']
     ordering_fields = ['order', 'name', 'created_at']
@@ -56,7 +57,7 @@ class BrandViewSet(viewsets.ReadOnlyModelViewSet):
 class AdminBrandViewSet(ProtectedDeleteMixin, viewsets.ModelViewSet):
     queryset = Brand.objects.all()
     serializer_class = AdminBrandSerializer
-    permission_classes = [IsAdminUser]
+    permission_classes = [InventoryPermission]
     filter_backends = [filters.SearchFilter, filters.OrderingFilter]
     search_fields = ['name', 'description']
     ordering_fields = ['name', 'created_at']
@@ -189,7 +190,7 @@ class SizeViewSet(ProtectedDeleteMixin, viewsets.ModelViewSet):
         return queryset if self.request.user.is_staff else queryset.filter(is_active=True)
 
     def get_permissions(self):
-        return [IsAuthenticatedOrReadOnly()] if self.action in {'list', 'retrieve'} else [IsAdminUser()]
+        return [IsAuthenticatedOrReadOnly()] if self.action in {'list', 'retrieve'} else [InventoryPermission()]
 
 
 class ColorViewSet(ProtectedDeleteMixin, viewsets.ModelViewSet):
@@ -202,14 +203,14 @@ class ColorViewSet(ProtectedDeleteMixin, viewsets.ModelViewSet):
         return queryset if self.request.user.is_staff else queryset.filter(is_active=True)
 
     def get_permissions(self):
-        return [IsAuthenticatedOrReadOnly()] if self.action in {'list', 'retrieve'} else [IsAdminUser()]
+        return [IsAuthenticatedOrReadOnly()] if self.action in {'list', 'retrieve'} else [InventoryPermission()]
 
 
 class ProductAdminViewSet(ProtectedDeleteMixin, viewsets.ModelViewSet):
     """
     Admin CRUD operations for products
     """
-    permission_classes = [IsAdminUser]
+    permission_classes = [InventoryPermission]
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
     filterset_class = ProductFilter
     search_fields = ['name', 'description', 'short_description', 'variants__sku']
@@ -296,7 +297,7 @@ class ProductAdminViewSet(ProtectedDeleteMixin, viewsets.ModelViewSet):
 class AdminMediaViewSet(viewsets.ModelViewSet):
     queryset = ProductImage.objects.select_related('product').order_by('-id')
     serializer_class = AdminProductImageSerializer
-    permission_classes = [IsAdminUser]
+    permission_classes = [InventoryPermission]
     http_method_names = ['get', 'post', 'patch', 'delete', 'head', 'options']
 
     def list(self, request, *args, **kwargs):
