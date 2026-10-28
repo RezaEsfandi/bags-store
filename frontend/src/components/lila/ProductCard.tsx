@@ -2,7 +2,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Heart, Plus, Eye, ArrowLeft } from 'lucide-react'
-import { motion } from 'framer-motion'
 import toast from 'react-hot-toast'
 import { formatPrice } from '@/lib/lila/catalog'
 import type { Product } from '@/lib/lila/types'
@@ -20,6 +19,7 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="product-visual">
         <Link
           href={`/shop/${product.slug}`}
+          prefetch={false}
           aria-label={product.name}
           className="product-image-link"
         >
@@ -32,9 +32,8 @@ export function ProductCard({ product }: { product: Product }) {
             className="product-image"
           />
         </Link>
-        <motion.button
+        <button
           type="button"
-          whileTap={{ scale: 0.88 }}
           className={`wish-button ${wished ? 'is-wished' : ''}`}
           aria-label={
             wished ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها'
@@ -46,7 +45,7 @@ export function ProductCard({ product }: { product: Product }) {
           }}
         >
           <Heart size={19} fill={wished ? 'currentColor' : 'none'} />
-        </motion.button>
+        </button>
         {!available ? (
           <span className="product-badge badge-neutral">ناموجود</span>
         ) : product.originalPrice ? (
@@ -74,7 +73,7 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
       </div>
       <div className="product-info">
-        <Link href={`/shop/${product.slug}`} className="product-title">
+        <Link href={`/shop/${product.slug}`} prefetch={false} className="product-title">
           {product.name}
         </Link>
         <div className="card-swatches" aria-label="رنگ‌های قابل انتخاب">

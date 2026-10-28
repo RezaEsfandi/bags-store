@@ -29,8 +29,10 @@ export function Dialog({
         <DialogPrimitive.Overlay className="dialog-overlay" />
         <DialogPrimitive.Content
           dir="rtl"
-          onOpenAutoFocus={() => {
+          onOpenAutoFocus={(event) => {
             opener.current = document.activeElement as HTMLElement | null
+            const input = (event.target as HTMLElement).querySelector<HTMLElement>('[data-autofocus]')
+            if (input) { event.preventDefault(); input.focus() }
           }}
           onCloseAutoFocus={(event) => {
             event.preventDefault()

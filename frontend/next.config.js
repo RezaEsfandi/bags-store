@@ -20,6 +20,14 @@ for (const host of (process.env.NEXT_PUBLIC_IMAGE_HOSTS || '').split(',').map((v
 }
 
 const nextConfig = {
+  async redirects() {
+    return [
+      { source: '/products/advanced', destination: '/shop', permanent: true },
+      { source: '/products/:slug', destination: '/shop/:slug', permanent: true },
+      { source: '/products', destination: '/shop', permanent: true },
+      { source: '/auth/login-enhanced', destination: '/auth/login', permanent: true },
+    ]
+  },
   output: 'standalone',
   outputFileTracingRoot: __dirname,
   reactStrictMode: true,

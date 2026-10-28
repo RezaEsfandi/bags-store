@@ -58,6 +58,8 @@ export function ShoppingOverlays() {
             <Search size={21} />
             <input
               name="search"
+              aria-label="جستجوی کیف"
+              data-autofocus
               placeholder="دنبال چه کیفی می‌گردی؟"
               autoComplete="off"
               value={search}

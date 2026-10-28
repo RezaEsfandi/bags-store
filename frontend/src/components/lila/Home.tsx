@@ -17,6 +17,7 @@ import { SectionHeading } from './SectionHeading'
 import { Reveal } from './Reveal'
 import { useStorefrontContent } from '@/components/store/StorefrontContentProvider'
 import { resolveMediaUrl } from '@/lib/storefront'
+import { isLocalMedia } from '@/lib/lila/api-catalog'
 
 const benefitIcons = { truck: Truck, package: PackageCheck, shield: ShieldCheck, refresh: RotateCcw, feather: Feather }
 
@@ -67,7 +68,7 @@ export function Home() {
           <Image
             src={resolveMediaUrl(home.hero.image)}
             alt={home.hero.title}
-            unoptimized
+            unoptimized={isLocalMedia(resolveMediaUrl(home.hero.image))}
             fill
             priority
             sizes="(max-width: 767px) 100vw, 56vw"
@@ -115,7 +116,7 @@ export function Home() {
               <div className="category-circle">
                 <Image
                   src={resolveMediaUrl(c.image)}
-                  unoptimized
+                  unoptimized={isLocalMedia(resolveMediaUrl(c.image))}
                   alt={c.name}
                   fill
                   sizes="140px"
@@ -141,7 +142,7 @@ export function Home() {
           <Image
             src={resolveMediaUrl(home.seasonal.image)}
             alt={home.seasonal.title}
-            unoptimized
+            unoptimized={isLocalMedia(resolveMediaUrl(home.seasonal.image))}
             fill
             sizes="(max-width: 767px) 40vw, 28vw"
           />
@@ -158,7 +159,7 @@ export function Home() {
           <Image
             src={resolveMediaUrl(campaignProduct?.images[0] || home.seasonal.image)}
             alt={campaignProduct?.name || home.seasonal.title}
-            unoptimized
+            unoptimized={isLocalMedia(resolveMediaUrl(campaignProduct?.images[0] || home.seasonal.image))}
             fill
             sizes="25vw"
           />
@@ -208,7 +209,7 @@ export function Home() {
           <Link href={l.href} key={`${l.href}-${l.name}`} className="look-tile">
             <Image
               src={resolveMediaUrl(l.image)}
-              unoptimized
+              unoptimized={isLocalMedia(resolveMediaUrl(l.image))}
               alt={l.name}
               fill
               sizes="(max-width: 767px) 55vw, 25vw"

@@ -1,4 +1,7 @@
 /* LILA — semantic, RTL-first boutique system. */
+.lila-reveal { animation: lila-reveal 0.3s ease-out; }
+@keyframes lila-reveal { from { transform: translateY(6px); } to { transform: none; } }
+.wish-button:active { transform: scale(0.88); }
 .container-lila {
   width: min(100% - 80px, 1320px);
   margin-inline: auto;
@@ -263,7 +266,7 @@
   align-items: center;
   gap: 8px;
   font-size: 11px;
-  color: #956a84;
+  color: #745166;
   letter-spacing: 0.15px;
 }
 .eyebrow > span {
@@ -447,17 +450,18 @@
   top: 11px;
   inset-inline-start: 9px;
   background: #f3d3e5;
-  color: #7d3f65;
+  color: #65244c;
   padding: 3px 9px;
   border-radius: 6px;
   font-size: 10px;
 }
 .badge-sale {
-  background: #bd415e;
+  background: #9e2f49;
   color: white;
 }
 .badge-neutral {
-  background: #7c7580;
+  background: #605866;
+  color: white;
 }
 .card-actions {
   position: absolute;
@@ -537,12 +541,12 @@
   font-size: 10px;
 }
 .price-line del {
-  color: #a29aa5;
+  color: #716778;
   font-size: 10px;
   font-weight: 400;
 }
 .price-sale > span {
-  color: #bd415e;
+  color: #9e2f49;
 }
 .campaign-section {
   max-width: 1450px;
@@ -771,7 +775,7 @@
   gap: 6px;
   align-items: center;
   font-size: 10px;
-  color: #986b88;
+  color: #745166;
   margin-top: 15px;
 }
 .footer-links {

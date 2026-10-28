@@ -1,7 +1,7 @@
 import type { Product, CartItem, CatalogCategory } from './types'
 
 export type ApiVariant={id:number;color?:{id:number;name:string;hex_code:string}|null;size?:{id:number;name:string}|null;price:number|string;compare_at_price?:number|string|null;available_stock?:number;stock?:number;is_active?:boolean}
-export type ApiProduct={id:number;slug:string;name:string;category?:{id:number;name:string;slug:string};description?:string;short_description?:string;base_price?:number|string;is_active?:boolean;is_featured?:boolean;created_at?:string;sales_count?:number;specifications?:Record<string,unknown>;images?:{image:string;alt_text?:string}[];variants?:ApiVariant[]}
+export type ApiProduct={id:number;slug:string;name:string;meta_title?:string;meta_description?:string;category?:{id:number;name:string;slug:string};description?:string;short_description?:string;base_price?:number|string;is_active?:boolean;is_featured?:boolean;created_at?:string;sales_count?:number;specifications?:Record<string,unknown>;images?:{image:string;alt_text?:string}[];variants?:ApiVariant[]}
 export type ApiCategory={id:number;name:string;slug:string;icon?:string|null;children?:ApiCategory[]}
 export type ServerCart={items?:{id:number;quantity:number;product_name?:string;product_slug?:string;product_image?:string;variant:ApiVariant}[];total_price?:string|number;merge_warnings?:{variant_id:number;code:string}[]}
 export const publicApiUrl=process.env.NEXT_PUBLIC_API_URL||'http://127.0.0.1:8200/api/v1'
@@ -19,6 +19,7 @@ export function adaptProduct(value:ApiProduct,apiUrl=publicApiUrl):Product{
  const selected=[...variants].sort((a,b)=>Number((b.available_stock??b.stock??0)>0)-Number((a.available_stock??a.stock??0)>0)||amount(a.price)-amount(b.price)||a.id-b.id)[0]
  const specs=value.specifications||{},createdAt=Date.parse(value.created_at||'')||0
  return {id:String(value.id),backendId:value.id,slug:value.slug,name:value.name,category:value.category?.slug||'',categoryName:value.category?.name,
+ seoTitle:value.meta_title||undefined,seoDescription:value.meta_description||undefined,
  description:value.description||value.short_description||'',price:amount(selected?.price,amount(value.base_price)),originalPrice:selected?.compare_at_price&&amount(selected.compare_at_price)>amount(selected.price)?amount(selected.compare_at_price):undefined,
  material:String(specs['جنس']||specs.material||''),dimensions:String(specs['ابعاد']||specs.dimensions||''),specifications:Object.fromEntries(Object.entries(specs).filter(([key,value])=>!['is_new','lila_id'].includes(key)&&typeof value==='string').map(([key,value])=>[key==='material'?'جنس':key==='dimensions'?'ابعاد':key,String(value)])),createdAt,isNew:specs.is_new===true||Date.now()-createdAt<30*86400000,trending:!!value.is_featured||!!value.sales_count,
  images:value.images?.length?value.images.map(i=>mediaUrl(i.image,apiUrl)):['/placeholder-product.svg'],

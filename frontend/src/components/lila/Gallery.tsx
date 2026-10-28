@@ -2,7 +2,6 @@
 import Image from 'next/image'
 import { ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react'
 import { useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
 import { Dialog } from '@/components/ui/dialog'
 import type { Product } from '@/lib/lila/types'
 import { isLocalMedia } from '@/lib/lila/api-catalog'
@@ -33,14 +32,9 @@ export function Gallery({
           start.current = null
         }}
       >
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
+          <div
             key={index}
             className="gallery-frame"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
           >
             <Image
               src={product.images[index]}
@@ -50,8 +44,7 @@ export function Gallery({
               priority={!compact}
               sizes="(max-width: 767px) 100vw, 50vw"
             />
-          </motion.div>
-        </AnimatePresence>
+          </div>
         <button
           className="icon-button gallery-zoom"
           onClick={() => setZoom(true)}

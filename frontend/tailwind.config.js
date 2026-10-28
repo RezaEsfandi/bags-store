@@ -44,7 +44,7 @@ module.exports = {
         ink: {
           DEFAULT: '#302A35',
           soft: '#543B64',
-          muted: '#77717B',
+          muted: '#68616D',
         },
         line: '#EAE4EC',
       },

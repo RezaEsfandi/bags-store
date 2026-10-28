@@ -3,7 +3,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Toaster } from 'react-hot-toast'
 import { useState } from 'react'
-import { MotionConfig } from 'framer-motion'
 import { DirectionProvider } from '@radix-ui/react-direction'
 import { CatalogProvider } from '@/components/lila/CatalogProvider'
 import type { CatalogData } from '@/lib/lila/catalog-api'
@@ -35,13 +34,11 @@ export function Providers({
   return (
     <QueryClientProvider client={queryClient}>
       <DirectionProvider dir="rtl">
-        <MotionConfig reducedMotion="user">
           <CatalogProvider initialCatalog={initialCatalog}><StorefrontContentProvider initialContent={initialContent}>
             {children}
           </StorefrontContentProvider>
           <ShoppingOverlays />
           </CatalogProvider>
-        </MotionConfig>
       </DirectionProvider>
       <Toaster
         position="top-center"

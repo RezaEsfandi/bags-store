@@ -5,6 +5,8 @@ export type Product = {
   slug: string
   name: string
   description: string
+  seoTitle?: string
+  seoDescription?: string
   price: number
   originalPrice?: number
   category: string
