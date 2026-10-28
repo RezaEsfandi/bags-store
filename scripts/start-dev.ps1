@@ -44,6 +44,26 @@ function Ensure-Command([string]$Name, [string]$HelpText) {
     }
 }
 
+function Stop-NodeDependencyProcesses([string]$Directory, [string]$Label) {
+    # Next/SWC and Vite hold native modules open on Windows. Only stop Node
+    # processes whose command line names this exact package directory.
+    $directoryPrefix = [IO.Path]::GetFullPath($Directory).TrimEnd('\', '/') + '\'
+    $processes = @(Get-CimInstance Win32_Process -Filter "Name = 'node.exe'" | Where-Object {
+        $_.Name -eq 'node.exe' -and $_.CommandLine -and
+        $_.CommandLine.Replace('/', '\').IndexOf($directoryPrefix, [StringComparison]::OrdinalIgnoreCase) -ge 0
+    })
+    foreach ($candidate in $processes) {
+        # Recheck ownership in case a process exited and Windows reused its ID.
+        $active = Get-CimInstance Win32_Process -Filter "ProcessId=$($candidate.ProcessId)"
+        if ($active -and $active.Name -eq 'node.exe' -and $active.CommandLine -and
+            $active.CommandLine.Replace('/', '\').IndexOf($directoryPrefix, [StringComparison]::OrdinalIgnoreCase) -ge 0) {
+            Write-Host "Stopping $Label Node process $($active.ProcessId) before dependency installation."
+            Stop-Process -Id $active.ProcessId -Force
+            Wait-Process -Id $active.ProcessId -Timeout 15 -ErrorAction SilentlyContinue
+        }
+    }
+}
+
 function Ensure-NodeDependencies([string]$Directory, [string]$Label) {
     $lockFile = Join-Path $Directory 'package-lock.json'
     $nodeModules = Join-Path $Directory 'node_modules'
@@ -60,7 +80,27 @@ function Ensure-NodeDependencies([string]$Directory, [string]$Label) {
         }
     }
 
+    # A failed npm ci can leave a matching old stamp beside a partial install.
+    if (-not $needsInstall) {
+        if (-not (Test-Path (Join-Path $nodeModules '.package-lock.json'))) {
+            $needsInstall = $true
+        }
+        $manifest = Get-Content -LiteralPath (Join-Path $Directory 'package.json') -Raw | ConvertFrom-Json
+        foreach ($section in @('dependencies', 'devDependencies')) {
+            $property = $manifest.PSObject.Properties[$section]
+            if ($null -ne $property) {
+                foreach ($dependency in $property.Value.PSObject.Properties.Name) {
+                    if (-not (Test-Path (Join-Path $nodeModules "$dependency/package.json"))) {
+                        $needsInstall = $true
+                    }
+                }
+            }
+        }
+    }
+
     if ($needsInstall) {
+        Stop-NodeDependencyProcesses $Directory $Label
+        if (Test-Path $stampFile) { Remove-Item -LiteralPath $stampFile -Force }
         Write-Step "Installing $Label dependencies"
         Push-Location $Directory
         try {
@@ -187,7 +227,12 @@ try {
     if ($LASTEXITCODE -ne 0) {
         throw 'Django migrations failed.'
     }
-    & $BackendPython manage.py seed_demo --create-admin
+    if ($StoreProfile.preset -eq 'bags') {
+        & $BackendPython manage.py seed_lila --create-admin
+    }
+    else {
+        & $BackendPython manage.py seed_demo --create-admin
+    }
     if ($LASTEXITCODE -ne 0) { throw 'Demo data setup failed.' }
 }
 finally {

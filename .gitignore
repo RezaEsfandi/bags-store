@@ -63,6 +63,7 @@ yarn-error.log*
 
 # Next.js
 .next/
+*.tsbuildinfo
 out/
 next-env.d.ts
 
