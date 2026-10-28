@@ -1,5 +1,7 @@
 # Commerce Starter
 
+This checkout includes **LILA (لیلا)**, a Persian RTL handbag storefront connected to the Django catalog, OTP accounts, server carts/wishlists, addresses, orders and verified payments. Run `start-dev.bat` for the complete local stack: storefront 3200, API 8200, admin 3202. Local development uses console OTP and an explicitly labelled demo gateway; live SMS and banking require private provider credentials. See [the Persian implementation/run guide](docs/LILA-IMPLEMENTATION.md), [design system](frontend/DESIGN.md), and [asset provenance](frontend/public/images/lila/ASSETS.md). The foundation instructions below remain available for store generation.
+
 A reusable **single-store** Django/Next.js/React foundation. Each generated project has its own Git history, database, private configuration, media and deployment. This is not a SaaS or multitenant platform.
 
 Start with [the Persian reuse guide](REUSE_FA.md). The original clothing project is preserved separately; `starter-origin.json` records provenance. Historical architecture/delivery documents describe that original implementation, not the current starter handoff.
@@ -20,7 +22,7 @@ The generator creates fresh ignored development environment files and random sec
 
 ## Run a project
 
-Open its folder and run `start-dev.bat`. The launcher installs dependencies, migrates the project's own SQLite database, seeds replaceable demo products and creates a private demo administrator. Repeated seeding preserves edited products and inventory. Console OTP and demo payments are development-only; do not expose this environment publicly.
+Open its folder and run `start-dev.bat`. The launcher installs dependencies, migrates the project's own SQLite database, seeds sample products and creates a private demo administrator. The bags preset imports 24 LILA products, local product photos and initial editable storefront content. Repeated seeding preserves edited products, inventory and published content. Console OTP and demo payments are development-only; do not expose this environment publicly.
 
 Ports come from `store-preset.json`: 8100/3100/3102 for generic, 8200/3200/3202 for bags. Assign a different offset for every concurrently running project. The launcher refuses to reuse a backend from another project. Stop launcher-owned services with `powershell -File scripts/stop-dev.ps1`.
 
