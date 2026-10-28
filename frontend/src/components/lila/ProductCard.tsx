@@ -28,7 +28,7 @@ export function ProductCard({ product, eager = false }: { product: Product; eage
             unoptimized={isLocalMedia(product.images[0])}
             alt={product.name}
             loading={eager ? 'eager' : 'lazy'}
-            fetchPriority={eager ? 'high' : undefined}
+            fetchPriority={eager ? 'high' : 'low'}
             fill
             sizes="(max-width: 639px) 48vw, (max-width: 1023px) 30vw, 210px"
             className="product-image"

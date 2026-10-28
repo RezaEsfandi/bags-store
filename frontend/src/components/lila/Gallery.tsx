@@ -42,7 +42,7 @@ export function Gallery({
               alt={`${product.name}، ${index === 0 ? 'نمای کامل' : 'جزئیات بافت و طراحی'}`}
               fill
               priority={!compact && index === 0}
-              fetchPriority={!compact && index === 0 ? 'high' : undefined}
+              fetchPriority="high"
               sizes="(max-width: 767px) 100vw, 50vw"
             />
           </div>
@@ -81,7 +81,7 @@ export function Gallery({
             aria-label={`نمای ${i + 1} ${product.name}`}
             aria-pressed={index === i}
           >
-            <Image src={src} unoptimized={isLocalMedia(src)} alt="" width={76} height={90} />
+            <Image src={src} unoptimized={isLocalMedia(src)} alt="" width={76} height={90} loading="lazy" fetchPriority="low" />
           </button>
         ))}
       </div>
