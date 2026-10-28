@@ -12,7 +12,7 @@ export default async function ShopPage() {
   return (
     <Suspense
       fallback={
-        <div className="container-lila page-container">در حال چیدن کیف‌ها…</div>
+        <div className="container-lila page-container" style={{ minHeight: '100svh' }} role="status">در حال چیدن کیف‌ها…</div>
       }
     >
       <Catalog />

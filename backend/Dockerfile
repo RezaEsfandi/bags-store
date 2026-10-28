@@ -8,10 +8,13 @@ WORKDIR /app
 
 RUN addgroup --system app && adduser --system --ingroup app app
 
-COPY requirements.txt .
+COPY backend/requirements.txt .
 RUN pip install --upgrade pip && pip install -r requirements.txt
 
-COPY . .
+COPY backend/ .
+# seed_lila resolves the shared public photographs beside BASE_DIR.
+COPY frontend/public/images/lila /frontend/public/images/lila
+COPY frontend/public/images/storefront /frontend/public/images/storefront
 
 RUN mkdir -p /app/logs /app/staticfiles /app/media \
     && chmod 0755 /app/logs /app/staticfiles /app/media \

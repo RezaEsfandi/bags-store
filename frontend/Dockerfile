@@ -12,7 +12,9 @@ ARG NEXT_PUBLIC_SITE_URL
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN npm run build
+# Keep the production compiler predictable on small deployment/CI machines.
+# Native Turbopack can stall under Docker Desktop's constrained memory.
+RUN NODE_OPTIONS=--max-old-space-size=1536 npm run build -- --webpack
 
 FROM node:24-alpine AS runner
 WORKDIR /app

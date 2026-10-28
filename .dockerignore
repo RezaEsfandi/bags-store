@@ -1,0 +1,32 @@
+# Root context is an allowlist: backend source and the seed's public photos only.
+**
+!backend/
+!backend/**
+!frontend/
+!frontend/public/
+!frontend/public/images/
+!frontend/public/images/lila/
+!frontend/public/images/lila/**
+!frontend/public/images/storefront/
+!frontend/public/images/storefront/**
+# Re-exclude private/generated files after allowing backend source.
+**/.git
+**/.git/**
+**/.env*
+**/.local
+**/.local/**
+**/.venv*
+**/.venv*/**
+**/node_modules
+**/node_modules/**
+**/__pycache__
+**/__pycache__/**
+**/*.pyc
+**/*.sqlite3*
+backend/media
+backend/media/**
+backend/staticfiles
+backend/staticfiles/**
+backend/logs
+backend/logs/**
+**/celerybeat-schedule*

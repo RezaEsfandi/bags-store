@@ -7,6 +7,7 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import secrets
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -15,6 +16,14 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ENV = ROOT / '.local' / 'production.env'
+
+
+def require_build_space():
+    """Refuse expensive builds before filling the workspace filesystem."""
+    minimum = 10 * 1024**3
+    free = shutil.disk_usage(ROOT).free
+    if free < minimum:
+        raise ValueError(f'At least 10 GiB free disk space is required before building; available {free / 1024**3:.2f} GiB. Use another build machine or verify existing images with --skip-build.')
 
 
 def read_env(path):
@@ -304,6 +313,7 @@ def main():
     load.add_argument('--confirm-project', required=True)
     verify = sub.add_parser('verify-stack')
     verify.add_argument('--cleanup', action='store_true', help='Remove only this disposable project after successful verification')
+    verify.add_argument('--skip-build', action='store_true', help='Verify existing images without rebuilding them')
     args = parser.parse_args()
     if args.action == 'generate-env':
         generate_env(args.env_file)
@@ -325,6 +335,7 @@ def main():
     elif args.action == 'bootstrap':
         bootstrap(base, values)
     elif args.action == 'deploy':
+        require_build_space()
         run(base + ['config', '--quiet'])
         run(base + ['build', '--pull'])
         run(base + ['up', '-d', '--wait', 'db', 'redis'])
@@ -338,7 +349,7 @@ def main():
     elif args.action == 'verify-stack':
         require_verification_project(args.project)
         from verify_production import verify_stack
-        verify_stack(base, values, args.project)
+        verify_stack(base, values, args.project, build=not args.skip_build)
         if args.cleanup:
             run(base + ['down', '--volumes', '--remove-orphans'])
 

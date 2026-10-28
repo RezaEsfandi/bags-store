@@ -1,67 +1,76 @@
+import { contractOwner, mockOwnerSession } from './admin-contract-session'
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 
 const storefront = process.env.E2E_STOREFRONT_URL || 'http://127.0.0.1:3100'
 const admin = process.env.E2E_ADMIN_URL || 'http://127.0.0.1:3102'
-const content = JSON.parse(readFileSync('backend/accounts/storefront_defaults.json', 'utf8'))
 
 async function mockProduct(page: import('@playwright/test').Page, colored = false, mixed = false) {
-  await page.route('**/api/v1/**', route => {
-    const path = new URL(route.request().url()).pathname
-    const body = path.endsWith('/auth/storefront/') ? content : path.endsWith('/products/plain-bag/') ? {
-      id: 101, name: 'کیف روزمره', slug: 'plain-bag', description: 'توضیحات محصول', base_price: 500,
-      specifications: { 'جنس': 'چرم', 'ابعاد': '۲۰ در ۳۰ سانتی‌متر' },
-      variants: [{ id: 201, sku: 'BAG-1', price: 450, available_stock: 3, is_active: true,
-        size: null, color: colored ? { id: 1, name: 'مشکی', hex_code: '#000000' } : null },
-        ...(mixed ? [{ id: 202, sku: 'BLACK-BAG', price: 500, available_stock: 2, is_active: true,
-          size: null, color: { id: 1, name: 'مشکی', hex_code: '#000000' } }] : [])],
-      images: [],
-    } : path.endsWith('/auth/store-config/') ? { demo_mode: true } : { count: 0, results: [] }
-    return route.fulfill({ json: body })
+  // SSR and browser must see the same real disposable fixture, not page.route mocks.
+  const api = process.env.E2E_API_URL || 'http://127.0.0.1:18300/api/v1'
+  const values = Object.fromEntries(readFileSync(process.env.E2E_PRODUCTION_ENV || '.local/ci-production.env','utf8').split(/\r?\n/).filter(line => line && !line.startsWith('#')).map(line => { const at=line.indexOf('='); return [line.slice(0,at),line.slice(at+1)] }))
+  const auth = await page.request.post(api+'/auth/admin/login/',{data:{email:values.BOOTSTRAP_ADMIN_EMAIL,password:values.BOOTSTRAP_ADMIN_PASSWORD}})
+  expect(auth.status()).toBe(200)
+  const headers = { Authorization:'Bearer '+(await auth.json()).access_token }
+  const config = await (await page.request.get(api+'/auth/store-config/')).json()
+  expect(config.demo_mode).toBe(false)
+  const categories = await (await page.request.get(api+'/categories/')).json()
+  const category = (categories.results || categories)[0].id
+  const suffix = Date.now().toString()+'-'+Math.random().toString(16).slice(2,7)
+  const colorResponse = await page.request.post(api+'/colors/',{headers,data:{name:'مشکی '+suffix,hex_code:'#000000',is_active:true}})
+  expect(colorResponse.status()).toBe(201)
+  const color = await colorResponse.json()
+  const response = await page.request.post(api+'/admin/products/',{headers,data:{name:'کیف آزمایشی',slug:'contract-'+suffix,category,base_price:500,description:'توضیحات محصول',specifications:{material:'چرم',dimensions:'۲۰ در ۳۰ سانتی‌متر'},is_active:true,variants:[{sku:'BAG-'+suffix,price:450,stock_quantity:3,is_active:true,size:null,color:colored?color.id:null},...(mixed?[{sku:'BLACK-'+suffix,price:500,stock_quantity:2,is_active:true,size:null,color:color.id}]:[])]}})
+  expect(response.status()).toBe(201)
+  const product = await response.json()
+  await page.goto(`${storefront}/shop/${product.slug}`)
+  const panel = page.locator('.purchase-panel')
+  await expect(panel.getByRole('heading', { name: product.name, exact: true })).toBeVisible()
+  const published = await (await page.request.get(api+'/products/'+product.slug+'/')).json()
+  return { panel, variantId:published.variants[0].id, colorName:color.name }
+}
+
+async function savedVariant(page: import('@playwright/test').Page) {
+  return page.evaluate(() => {
+    const row=JSON.parse(localStorage.getItem('lila-commerce-v2') || '{}').state?.cart?.[0]
+    return row?.colorId
   })
 }
 
 test('optionless product can be purchased without fake size or color', async ({ page }) => {
-  await mockProduct(page)
-  await page.goto(`${storefront}/products/plain-bag`)
-  const panel = page.getByRole('region', { name: 'انتخاب و خرید محصول' })
-  await expect(panel.locator('fieldset')).toHaveCount(0)
-  await expect(panel.getByRole('button', { name: 'افزودن به سبد خرید', exact: true })).toBeEnabled()
-  await panel.getByRole('button', { name: 'افزودن به سبد خرید', exact: true }).click()
-  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('cart-storage') || '{}').state?.items?.[0]?.variantId)).toBe(201)
-  await page.getByRole('tab', { name: 'مشخصات', exact: true }).click()
-  await expect(page.getByText('۲۰ در ۳۰ سانتی‌متر', { exact: true })).toBeVisible()
+  const { panel, variantId } = await mockProduct(page)
+  await expect(panel.getByRole('button', { name: 'بدون رنگ', exact: true })).toBeVisible()
+  await expect(panel.locator('.variant-picker button')).toHaveCount(1)
+  const buy = panel.getByRole('button', { name: 'افزودن به سبد خرید', exact: true })
+  await expect(buy).toBeEnabled()
+  await buy.click()
+  await expect.poll(() => savedVariant(page)).toBe('variant-'+variantId)
+  await page.keyboard.press('Escape')
+  await expect(panel.getByText('۲۰ در ۳۰ سانتی‌متر', { exact: true })).toBeVisible()
 })
 
-test('color-only product requires its actual color and no size selection', async ({ page }) => {
-  await mockProduct(page, true)
-  await page.goto(`${storefront}/products/plain-bag`)
-  const panel = page.getByRole('region', { name: 'انتخاب و خرید محصول' })
-  const buy = panel.getByRole('button', { name: 'افزودن به سبد خرید', exact: true })
-  await expect(buy).toBeDisabled()
-  await panel.getByRole('button', { name: 'رنگ مشکی' }).click()
-  await expect(buy).toBeEnabled()
-  await expect(panel.getByRole('button', { name: /^سایز / })).toHaveCount(0)
+test('color-only product selects its actual color without fabricating a size', async ({ page }) => {
+  const { panel, variantId, colorName } = await mockProduct(page, true)
+  await expect(panel.getByRole('button', { name: colorName, exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(panel.locator('.variant-picker button')).toHaveCount(1)
+  await panel.getByRole('button', { name: 'افزودن به سبد خرید', exact: true }).click()
+  await expect.poll(() => savedVariant(page)).toBe('variant-'+variantId)
 })
 
 test('mixed optional choices can return to the persisted default variant', async ({ page }) => {
-  await mockProduct(page, false, true)
-  await page.goto(`${storefront}/products/plain-bag`)
-  const panel = page.getByRole('region', { name: 'انتخاب و خرید محصول' })
-  await panel.getByRole('button', { name: 'رنگ مشکی' }).click()
-  await panel.getByRole('button', { name: 'رنگ پیش‌فرض', exact: true }).click()
+  const { panel, variantId, colorName } = await mockProduct(page, false, true)
+  await panel.getByRole('button', { name: colorName, exact: true }).click()
+  await panel.getByRole('button', { name: 'بدون رنگ', exact: true }).click()
   await panel.getByRole('button', { name: 'افزودن به سبد خرید', exact: true }).click()
-  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('cart-storage') || '{}').state?.items?.[0]?.variantId)).toBe(201)
+  await expect.poll(() => savedVariant(page)).toBe('variant-'+variantId)
 })
 
 test('admin creates an optionless product and edits specifications with labelled fields', async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem('admin_token', 'mock-admin-token')
-    localStorage.setItem('admin_user', JSON.stringify({ id: 1, name: 'مدیر', role: 'admin' }))
-  })
+  await mockOwnerSession(page)
   let submitted: string | null = null
   await page.route('**/api/v1/**', async route => {
     const path = new URL(route.request().url()).pathname
+    if (path.endsWith('/auth/admin/me/')) return route.fulfill({ json: contractOwner })
     if (path.endsWith('/admin/products/') && route.request().method() === 'POST') {
       submitted = route.request().postData()
       return route.fulfill({ status: 201, json: { id: 101 } })

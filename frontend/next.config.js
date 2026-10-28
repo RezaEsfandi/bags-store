@@ -20,6 +20,7 @@ for (const host of (process.env.NEXT_PUBLIC_IMAGE_HOSTS || '').split(',').map((v
 }
 
 const nextConfig = {
+  experimental: { cpus: 2 },
   async redirects() {
     return [
       { source: '/products/advanced', destination: '/shop', permanent: true },

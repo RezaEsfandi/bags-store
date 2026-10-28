@@ -1,11 +1,9 @@
+import { mockOwnerSession } from './admin-contract-session'
 import { test, expect } from '@playwright/test'
 
 const admin = process.env.E2E_ADMIN_URL || 'http://127.0.0.1:3002'
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem('admin_token', 'test-token')
-    localStorage.setItem('admin_user', JSON.stringify({ id: 1, name: 'Admin', role: 'admin' }))
-  })
+  await mockOwnerSession(page)
 })
 
 test('administration header search opens real filtered products and messages', async ({ page }) => {

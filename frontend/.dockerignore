@@ -3,3 +3,7 @@ node_modules/
 .env*
 npm-debug.log*
 .git/
+*.tsbuildinfo
+next-env.d.ts
+.local/
+test-results/

@@ -7,7 +7,7 @@ from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
-from production import ROOT, require_verification_project, run, run_smoke
+from production import ROOT, require_verification_project, require_build_space, run, run_smoke
 
 PNG = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGPkEpFjYGBgYmBgYGBgAAAC5gBAXKUgWwAAAABJRU5ErkJggg==')
 TITLE = 'Production verification published banner'
@@ -60,13 +60,19 @@ def request(url, expected=200, data=None, token=None, raw=None, content_type=Non
     return body
 
 
-def verify_stack(base, values, project):
+def start_verification_stack(base, build=True):
+    if build:
+        require_build_space()
+    run(base + ['up', '-d', '--build' if build else '--no-build', '--wait', '--wait-timeout', '360'])
+
+
+def verify_stack(base, values, project, build=True):
     require_verification_project(project)
     # These checks must not send a real SMS or initiate a real payment.
     if any(values.get(key) for key in ('KAVENEGAR_API_KEY', 'GHASEDAK_API_KEY', 'SMS_API_KEY', 'ZARINPAL_MERCHANT_ID')):
         raise ValueError('Verification requires empty SMS/payment credentials in an isolated environment file')
     run(base + ['config', '--quiet'])
-    run(base + ['up', '-d', '--build', '--wait', '--wait-timeout', '360'])
+    start_verification_stack(base, build)
     identity = {'BOOTSTRAP_ADMIN_EMAIL': values.get('BOOTSTRAP_ADMIN_EMAIL') or 'verification@example.test',
                 'BOOTSTRAP_ADMIN_MOBILE': values.get('BOOTSTRAP_ADMIN_MOBILE') or '09123456789',
                 'BOOTSTRAP_ADMIN_PASSWORD': values.get('BOOTSTRAP_ADMIN_PASSWORD') or secrets.token_urlsafe(32)}
@@ -107,11 +113,11 @@ def verify_stack(base, values, project):
     if config.get('demo_mode'):
         raise ValueError('Production unexpectedly enables demo mode')
     home = request(store + '/').decode()
-    product = request(store + '/products/production-verification').decode()
+    product = request(store + '/shop/production-verification').decode()
     sitemap = request(store + '/sitemap.xml').decode()
     for label, body, needle in (('published SSR banner', home, TITLE), ('product SSR metadata', product, SEO),
                                 ('public product media', product, public_api.netloc),
-                                ('sitemap product', sitemap, '/products/production-verification')):
+                                ('sitemap product', sitemap, '/shop/production-verification')):
         if needle not in body:
             raise ValueError(f'Production verification failed: {label}')
     for body in (home, product, sitemap):

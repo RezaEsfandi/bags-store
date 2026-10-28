@@ -1,13 +1,11 @@
+import { mockOwnerSession } from './admin-contract-session'
 import { test, expect } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 const admin = process.env.E2E_ADMIN_URL || 'http://127.0.0.1:3002'
 
 test('content drafts survive sidebar navigation and publish ordered menu entries', async ({ page }) => {
   let published = JSON.parse(readFileSync('backend/accounts/storefront_defaults.json', 'utf8'))
-  await page.addInitScript(() => {
-    localStorage.setItem('admin_token', 'test-token')
-    localStorage.setItem('admin_user', JSON.stringify({ id: 1, name: 'Admin', role: 'admin' }))
-  })
+  await mockOwnerSession(page)
   await page.route('**/api/v1/auth/admin/storefront/', async route => {
     if (route.request().method() === 'PUT') published = route.request().postDataJSON()
     await route.fulfill({ json: published })
@@ -15,8 +13,9 @@ test('content drafts survive sidebar navigation and publish ordered menu entries
   await page.route('**/api/v1/auth/admin/customers/**', route => route.fulfill({ json: { count: 0, results: [] } }))
   await page.goto(`${admin}/site-content`)
   const preview = page.getByRole('img', { name: 'پیش‌نمایش تصویر بنر اصلی', exact: true })
-  if (process.env.E2E_PUBLIC_STOREFRONT_URL) {
-    await expect(preview).toHaveAttribute('src', `${process.env.E2E_PUBLIC_STOREFRONT_URL}${published.home.hero.image}`)
+  if (process.env.E2E_PUBLIC_STOREFRONT_URL || process.env.E2E_STOREFRONT_URL) {
+    const origin = process.env.E2E_PUBLIC_STOREFRONT_URL || process.env.E2E_STOREFRONT_URL
+    await expect(preview).toHaveAttribute('src', new URL(published.home.hero.image, origin).href)
   } else {
     await expect(preview).toHaveAttribute('src', new RegExp(`:3000${published.home.hero.image.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`))
   }
