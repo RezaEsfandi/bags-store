@@ -41,7 +41,8 @@ export function Gallery({
               unoptimized={isLocalMedia(product.images[index])}
               alt={`${product.name}، ${index === 0 ? 'نمای کامل' : 'جزئیات بافت و طراحی'}`}
               fill
-              priority={!compact}
+              priority={!compact && index === 0}
+              fetchPriority={!compact && index === 0 ? 'high' : undefined}
               sizes="(max-width: 767px) 100vw, 50vw"
             />
           </div>

@@ -5,7 +5,7 @@ import { Search, SlidersHorizontal, X, ChevronLeft } from 'lucide-react'
 import { useState, useTransition, useEffect, useRef } from 'react'
 import { useCatalog,CatalogStatus } from './CatalogProvider'
 import { filterProducts } from '@/lib/lila/commerce'
-import type { CatalogFilters } from '@/lib/lila/types'
+import type { CatalogFilters, Product } from '@/lib/lila/types'
 import { Dialog } from '@/components/ui/dialog'
 import { ProductGrid, EmptyState } from './ProductCard'
 
@@ -17,6 +17,25 @@ const labels: Record<string, string> = {
   min: 'از قیمت',
   max: 'تا قیمت',
   collection: 'کالکشن',
+}
+
+function CatalogResults({ products }: { products: Product[] }) {
+  const [count, setCount] = useState(12)
+  const grid = useRef<HTMLDivElement>(null)
+  const focusIndex = useRef<number | null>(null)
+  useEffect(() => {
+    if (focusIndex.current !== null) {
+      grid.current?.querySelectorAll<HTMLAnchorElement>('.product-image-link')[focusIndex.current]?.focus()
+      focusIndex.current = null
+    }
+  }, [count])
+  return <div ref={grid}>
+    <ProductGrid products={products.slice(0, count)} className="catalog-product-grid" />
+    <div className="catalog-load-more">
+      <p role="status">نمایش {Math.min(count, products.length).toLocaleString('fa-IR')} از {products.length.toLocaleString('fa-IR')} کیف</p>
+      {count < products.length && <button className="lila-button button-outline" onClick={() => { focusIndex.current = count; setCount(value => value + 12) }}>نمایش کیف‌های بیشتر</button>}
+    </div>
+  </div>
 }
 export function Catalog({ fixedCategory }: { fixedCategory?: string }) {
   const {products,categories,colors:palette,status}=useCatalog()
@@ -282,10 +301,7 @@ export function Catalog({ fixedCategory }: { fixedCategory?: string }) {
           )}
           <div className={pending ? 'catalog-pending' : ''} aria-busy={pending||status==='loading'}>
             {matches.length ? (
-              <ProductGrid
-                products={matches}
-                className="catalog-product-grid"
-              />
+              <CatalogResults key={query} products={matches} />
             ) : (
               <div className="catalog-empty">
                 <EmptyState

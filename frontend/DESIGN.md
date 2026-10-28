@@ -48,7 +48,7 @@ All main routes share the same product/card/variant/cart rules. Empty, loading, 
 
 ## Interaction and accessibility
 
-Microinteractions use 150–250ms CSS transitions. Radix dialog surfaces animate for 180–250ms; Motion provides card feedback, subtle one-time product-section reveals and gallery crossfades. `MotionConfig reducedMotion="user"` plus CSS reduced-motion rules disable unnecessary movement. Animations favor opacity/translation.
+Microinteractions use 150–250ms CSS transitions. Radix dialog surfaces animate for 180–250ms; CSS reduced-motion rules disable unnecessary movement. Cards remain fully visible during initial rendering. Catalogs show twelve products initially, with a load-more control that focuses the first newly displayed product.
 
 Semantic landmarks, Persian document language, RTL DirectionProvider, skip link, keyboard focus rings, focus-trapped dialogs, Escape dismissal and opener-focus restoration are included. Dialog descriptions and labelled inputs support screen readers. Stock-disabled colors remain selectable for inspection while purchase is disabled.
 

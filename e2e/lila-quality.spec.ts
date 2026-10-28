@@ -3,6 +3,26 @@ import AxeBuilder from '@axe-core/playwright'
 
 const base = process.env.LILA_URL || 'http://localhost:3200'
 
+test('catalog renders a bounded first batch and loading more keeps keyboard focus on new products', async ({page,request}) => {
+  const api=process.env.E2E_API_URL || 'http://127.0.0.1:8200/api/v1'
+  const response=await request.get(api+'/products/?page_size=100')
+  expect(response.status()).toBe(200)
+  const data=await response.json()
+  const products=data.results||data
+  expect(products.length).toBeGreaterThan(12)
+  await page.goto(base+'/shop')
+  const grid=page.locator('.catalog-product-grid')
+  await expect(grid.getByTestId('product-card')).toHaveCount(12)
+  await page.getByRole('button',{name:'نمایش کیف‌های بیشتر',exact:true}).click()
+  await expect(grid.getByTestId('product-card')).toHaveCount(Math.min(24,products.length))
+  await expect(grid.locator('.product-image-link').nth(12)).toBeFocused()
+  await page.getByRole('textbox',{name:'جستجو در فروشگاه',exact:true}).fill(products[0].name)
+  await page.getByRole('button',{name:'جستجوی محصولات',exact:true}).click()
+  await expect(grid.getByTestId('product-card')).toHaveCount(1)
+  await page.locator('.active-filters .clear-filters').click()
+  await expect(grid.getByTestId('product-card')).toHaveCount(12)
+})
+
 test('public shopping pages have no serious accessibility violations on desktop and mobile', async ({ page }) => {
   test.setTimeout(180000)
   const failures: unknown[] = []
