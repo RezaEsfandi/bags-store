@@ -17,6 +17,7 @@
 .lila-payment-state .payment-icon { margin: auto; color: #80618f; }
 .lila-payment-state .payment-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
 .lila-checkout .checkout-form { gap: 18px; min-width: 0; }
+.lila-checkout .checkout-review { grid-template-columns: minmax(0, 1fr); }
 .lila-checkout .checkout-form > h2 { margin: 4px 0 0; }
 .lila-checkout .demo-notice { padding-block: 14px; margin-bottom: 22px; }
 .checkout-main { display: grid; align-content: start; gap: 20px; min-width: 0; }

@@ -165,7 +165,7 @@ function AccountCheckout({ userId, fullName, mobile }: { userId: number; fullNam
     <div className="page-heading"><h1>تکمیل خرید</h1><p>نشانی و روش ارسال را انتخاب کنید، سپس مبلغ نهایی سفارش را ببینید.</p></div>
     {config.data?.demo_mode === true && <div className="demo-notice"><ShieldCheck size={24} /><p><strong>درگاه آزمایشی فعال است.</strong> سفارش در فروشگاه ثبت می‌شود؛ پرداخت بانکی در این محیط شبیه‌سازی می‌شود و اطلاعات کارت دریافت نمی‌شود.</p></div>}
     {error && <div role="alert" className="checkout-service-error"><p>{error}</p><Link href="/auth/login?redirect=%2Fcheckout">ورود دوباره</Link> · <Link href="/orders">پیگیری سفارش‌ها</Link></div>}
-    {attempt ? <div className="checkout-grid">
+    {attempt ? <div className="checkout-grid checkout-review">
       <section className="checkout-form" aria-live="polite">
         {attempt.orderId ? <>
           <h2>سفارش {order.data?.order_number || `#${attempt.orderId}`} ثبت شد</h2>
